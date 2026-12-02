@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="340" viewBox="0 0 640 340" role="img" aria-label="Two recursive improvement loops">
+<rect width="640" height="340" fill="#ffffff"/>
+<text x="320" y="26" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="bold" fill="#111">Two recursive loops (conceptual)</text>
+<rect x="40" y="60" width="250" height="220" rx="10" fill="#eef5fd" stroke="#1f77b4" stroke-width="2"/>
+<text x="165" y="85" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1f77b4">Effective recursion</text>
+<text x="165" y="115" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#222">Perform task</text>
+<text x="165" y="140" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#222">Evaluate outcome</text>
+<text x="165" y="165" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#222">Improve process</text>
+<text x="165" y="190" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#222">Perform next task better</text>
+<rect x="350" y="60" width="250" height="220" rx="10" fill="#fdf2ee" stroke="#d62728" stroke-width="2"/>
+<text x="475" y="85" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#d62728">Generalisation recursion</text>
+<text x="475" y="115" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#222">Unfamiliar environment</text>
+<text x="475" y="140" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#222">Discover relationships</text>
+<text x="475" y="165" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#222">Develop abstractions</text>
+<text x="475" y="190" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#222">Transfer; improve learning</text>
+<text x="320" y="315" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#666">Different research targets. Neither loop guarantees cumulative improvement.</text>
+</svg>

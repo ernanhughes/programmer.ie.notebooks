@@ -1,0 +1,13 @@
+{
+  "epoch_benchmarked_models.csv": {
+    "origin": "https://epoch.ai/data/charts/open-weights-vs-closed-weights-models/benchmarked_models.csv",
+    "publisher": "Epoch AI; accompanies Emberson (2025) 'Open-weight models lag state-of-the-art by around 3 months on average'",
+    "retrieved": "2026-12-02",
+    "sha256": "4b92ab83b74d19ba1c9609bcb13a6d9debcb017293c3c918ee11ed1884c59705",
+    "rows": 427,
+    "rows_with_eci": 136,
+    "method": "Direct HTTPS download of the official file.",
+    "history": "An earlier draft used a 132-row extract transcribed through a web-fetch summarisation tool while the download was blocked. It was superseded by this official file before any E13 number was published.",
+    "licence": "See Epoch AI terms; cite Epoch AI when reusing."
+  }
+}

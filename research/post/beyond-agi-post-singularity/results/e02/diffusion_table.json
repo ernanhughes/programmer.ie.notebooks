@@ -1,0 +1,101 @@
+{
+  "experiment": "e02",
+  "artifact": "diffusion_table",
+  "evidence_type": "analytical_identity",
+  "config": {
+    "v0": 100.0,
+    "half_life": 6.0,
+    "gammas": [
+      0.0,
+      0.03,
+      0.14
+    ],
+    "r": 0.01,
+    "H": 36.0,
+    "times": [
+      0,
+      6,
+      12,
+      18,
+      24,
+      36
+    ]
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "platform": "Linux-6.18.44-fc-v1098-x86_64-with-glibc2.39"
+  },
+  "generated_utc": "2026-12-02T11:46:44Z",
+  "results": {
+    "rows": [
+      {
+        "gamma": 0.0,
+        "lambda": 0.11552453009332421,
+        "net_rate": -0.11552453009332421,
+        "regime": "diffusion_dominant",
+        "v_at": {
+          "0": 100.0,
+          "6": 50.0,
+          "12": 25.0,
+          "18": 12.500000000000004,
+          "24": 6.25,
+          "36": 1.5625000000000007
+        },
+        "F_H_undiscounted": 852.091758525044,
+        "F_H_discounted": 787.9725235137474,
+        "F_inf_discounted": 796.6570352874662,
+        "F_inf_undiscounted": 865.6170245333781,
+        "quad_check_undiscounted_abs_err": 0.0,
+        "quad_check_discounted_abs_err": 1.1368683772161603e-13,
+        "net_timescale_kind": "half_life",
+        "net_timescale_months": 6.0
+      },
+      {
+        "gamma": 0.03,
+        "lambda": 0.11552453009332421,
+        "net_rate": -0.08552453009332421,
+        "regime": "diffusion_dominant",
+        "v_at": {
+          "0": 100.0,
+          "6": 59.860868156090504,
+          "12": 35.83323536400851,
+          "18": 21.450085777310733,
+          "24": 12.840207566524303,
+          "36": 4.601061798539883
+        },
+        "F_H_undiscounted": 1115.457028496514,
+        "F_H_discounted": 1013.247047787709,
+        "F_inf_discounted": 1046.851524967497,
+        "F_inf_undiscounted": 1169.255182003107,
+        "quad_check_undiscounted_abs_err": 2.2737367544323206e-13,
+        "quad_check_discounted_abs_err": 1.1368683772161603e-13,
+        "net_timescale_kind": "half_life",
+        "net_timescale_months": 8.104659327605592
+      },
+      {
+        "gamma": 0.14,
+        "lambda": 0.11552453009332421,
+        "net_rate": 0.024475469906675804,
+        "regime": "divergent",
+        "v_at": {
+          "0": 100.0,
+          "6": 115.8183488390546,
+          "12": 134.1388992780494,
+          "18": 155.35745829471935,
+          "24": 179.93244299526683,
+          "36": 241.35939847795464
+        },
+        "F_H_undiscounted": 5775.554014568611,
+        "F_H_discounted": 4724.595390252092,
+        "F_inf_discounted": null,
+        "F_inf_undiscounted": null,
+        "quad_check_undiscounted_abs_err": 2.7284841053187847e-12,
+        "quad_check_discounted_abs_err": 9.094947017729282e-13,
+        "net_timescale_kind": "doubling_time",
+        "net_timescale_months": 28.320076517545676
+      }
+    ],
+    "note_866": "100/(ln2/6) = 865.617 is the UNDISCOUNTED infinite-horizon value; it is not the 36-month value."
+  }
+}

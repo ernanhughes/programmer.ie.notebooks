@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-label="Effective intelligence versus generalisation capability">
+<rect width="640" height="360" fill="#ffffff"/>
+<text x="320" y="28" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#111">Effective intelligence versus generality (conceptual)</text>
+<line x1="80" y1="300" x2="600" y2="300" stroke="#333" stroke-width="1.5"/>
+<line x1="80" y1="300" x2="80" y2="60" stroke="#333" stroke-width="1.5"/>
+<text x="340" y="330" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#333">Time →</text>
+<text x="30" y="180" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#333" transform="rotate(-90 30 180)">Capability →</text>
+<path d="M 80 280 C 200 240, 350 180, 600 80" fill="none" stroke="#1f77b4" stroke-width="3"/>
+<text x="500" y="110" font-family="sans-serif" font-size="12" fill="#1f77b4">E(t): effective intelligence</text>
+<path d="M 80 280 C 180 270, 300 260, 420 240 S 560 220, 600 215" fill="none" stroke="#d62728" stroke-width="3" stroke-dasharray="8 5"/>
+<text x="380" y="275" font-family="sans-serif" font-size="12" fill="#d62728">G(t): generality (may lag or diverge)</text>
+<text x="80" y="345" font-family="sans-serif" font-size="10" fill="#666">Hypothetical trajectories. Increasing E does not logically guarantee increasing G.</text>
+</svg>

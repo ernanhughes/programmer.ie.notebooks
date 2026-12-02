@@ -1,0 +1,35 @@
+{
+ "kind": "analytical teaching example (not an experiment)",
+ "model": {
+  "independent": "1-(1-p)^n",
+  "correlated": "1-B(a,b+n)/B(a,b), p_i~Beta(a,b), mean p, rho=1/(a+b+1)",
+  "unreachable": "reach*(1-(1-p/reach)^n)"
+ },
+ "params": {
+  "p": 0.05,
+  "rho": 0.3,
+  "reach": 0.7
+ },
+ "at_n": {
+  "1": {
+   "independent": 0.050000000000000044,
+   "correlated": 0.050000000000000044,
+   "unreachable": 0.049999999999999975
+  },
+  "10": {
+   "independent": 0.4012630607616213,
+   "correlated": 0.19695133972739676,
+   "unreachable": 0.366380669647972
+  },
+  "100": {
+   "independent": 0.994079470779666,
+   "correlated": 0.37557928080926584,
+   "unreachable": 0.6995767180952114
+  },
+  "1000": {
+   "independent": 1.0,
+   "correlated": 0.5217968363192029,
+   "unreachable": 0.7
+  }
+ }
+}

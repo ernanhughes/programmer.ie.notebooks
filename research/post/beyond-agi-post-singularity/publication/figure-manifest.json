@@ -1,0 +1,205 @@
+[
+  {
+    "id": "F01",
+    "title": "Four scenarios",
+    "caption": "AGI and the singularity are logically independent. The article examines the lower-right cell. Conceptual figure.",
+    "data": "conceptual",
+    "sources": [],
+    "inputs_sha256": "42772b4f1ac22f00a381ff26bc8f7aaf28d3744f6f84462174f2e22f3e743fe4",
+    "svg": "figures/svg/F01.svg",
+    "png": "figures/png/F01.png"
+  },
+  {
+    "id": "F02",
+    "title": "Distributed innovation network",
+    "caption": "Feedback runs between technological domains rather than through one general agent. Illustrative exponents from the E07 default network.",
+    "data": "illustrative",
+    "sources": [
+      "src/post_singularity/growth.py:default_network"
+    ],
+    "inputs_sha256": "42772b4f1ac22f00a381ff26bc8f7aaf28d3744f6f84462174f2e22f3e743fe4",
+    "svg": "figures/svg/F02.svg",
+    "png": "figures/png/F02.png"
+  },
+  {
+    "id": "F03",
+    "title": "Growth regimes",
+    "caption": "Sub-, ordinary and superexponential solutions of the same model. Divergence is a property of the unconstrained equation.",
+    "data": "illustrative",
+    "sources": [
+      "results/e07/networks.json"
+    ],
+    "inputs_sha256": "632e9b4248f29cb48841b9bb00a34f9b71d2e041002dc182aade6310e4411d97",
+    "svg": "figures/svg/F03.svg",
+    "png": "figures/png/F03.png"
+  },
+  {
+    "id": "F04",
+    "title": "Terminal versus continuous competition",
+    "caption": "In a terminal race the acceleration incentive spikes as the threshold approaches and the gap locks in after it; under continuous competition both stay bounded.",
+    "data": "illustrative",
+    "sources": [
+      "results/e14/frameworks.json"
+    ],
+    "inputs_sha256": "5a8e4a654b3e69496f24e406cc24ff968699f78a337c5495dd0fb861aa02311d",
+    "svg": "figures/svg/F04.svg",
+    "png": "figures/png/F04.png"
+  },
+  {
+    "id": "F05",
+    "title": "Pure diffusion versus recursive compounding",
+    "caption": "Advantage flow under diffusion alone and with exclusive compounding.",
+    "data": "illustrative",
+    "sources": [
+      "results/e04/trajectories.json"
+    ],
+    "inputs_sha256": "9c7fb1c11ad7ad6e9374416eb413c88c8a88aecab30c60471fa7684991d7e13a",
+    "svg": "figures/svg/F05.svg",
+    "png": "figures/png/F05.png"
+  },
+  {
+    "id": "F06",
+    "title": "Discounted leadership value",
+    "caption": "Leadership value rises with slower diffusion and stronger compounding and is undefined beyond the divergence boundary.",
+    "data": "illustrative",
+    "sources": [
+      "results/e03/value_surface.json"
+    ],
+    "inputs_sha256": "610bb29ed8870ef3cdd3aa2606cfc258df9fec69408f903b07062bbba8f8d5d3",
+    "svg": "figures/svg/F06.svg",
+    "png": "figures/png/F06.png"
+  },
+  {
+    "id": "F07",
+    "title": "Acceleration-incentive phase diagram",
+    "caption": "The diffusion-adjusted RAND condition over diffusion half-life and compounding rate.",
+    "data": "illustrative",
+    "sources": [
+      "results/e04/acceleration_phase.json"
+    ],
+    "inputs_sha256": "ef938ed29531ebb656a0dff0895af6dc41d6e7d0e5ffc4fdb2b459d05e6c8850",
+    "svg": "figures/svg/F07.svg",
+    "png": "figures/png/F07.png"
+  },
+  {
+    "id": "F08",
+    "title": "Repeated-game cooperation threshold",
+    "caption": "Restraint is sustainable when the per-round discount factor exceeds delta*.",
+    "data": "illustrative",
+    "sources": [
+      "results/e05/thresholds.json"
+    ],
+    "inputs_sha256": "22f7dc7a0d0c00bc0c21a8735ed62e3ed76f7425900d6cbf5076464b8d8ec864",
+    "svg": "figures/svg/F08.svg",
+    "png": "figures/png/F08.png"
+  },
+  {
+    "id": "F09",
+    "title": "Diffusion and compounding effects on cooperation",
+    "caption": "Region where grim-trigger restraint is self-enforcing.",
+    "data": "illustrative",
+    "sources": [
+      "results/e05/thresholds.json"
+    ],
+    "inputs_sha256": "22f7dc7a0d0c00bc0c21a8735ed62e3ed76f7425900d6cbf5076464b8d8ec864",
+    "svg": "figures/svg/F09.svg",
+    "png": "figures/png/F09.png"
+  },
+  {
+    "id": "F10",
+    "title": "Aggregate growth versus relative concentration",
+    "caption": "Aggregate growth, absolute differences and relative concentration move independently.",
+    "data": "illustrative",
+    "sources": [
+      "results/e08/counterexamples.json"
+    ],
+    "inputs_sha256": "d2c05209d41d9172f65c025f60a00615cd78afe7ba4e9e8bdcbaccbab3c4425e",
+    "svg": "figures/svg/F10.svg",
+    "png": "figures/png/F10.png"
+  },
+  {
+    "id": "F11",
+    "title": "Two-participant leadership dynamics",
+    "caption": "Equilibrium share p* = [(D-2d)+sqrt(D^2+4d^2)]/(2D) with D = g1-g2.",
+    "data": "illustrative",
+    "sources": [
+      "results/e08/two_player.json"
+    ],
+    "inputs_sha256": "ea89681a7591328fd31778c937c1d152e9826397611850cbfd0e712d8b516fc9",
+    "svg": "figures/svg/F11.svg",
+    "png": "figures/png/F11.png"
+  },
+  {
+    "id": "F12",
+    "title": "Network diffusion and heterogeneous capabilities",
+    "caption": "Exact decomposition of dH/dt into recursive improvement, diffusion and exogenous innovation.",
+    "data": "illustrative",
+    "sources": [
+      "results/e08/network.json"
+    ],
+    "inputs_sha256": "69292ba3ca5b3f12069dfdc939e61d48e6d2312c2843ef464a96db3cf8e941b7",
+    "svg": "figures/svg/F12.svg",
+    "png": "figures/png/F12.png"
+  },
+  {
+    "id": "F13",
+    "title": "Resource-constrained innovation",
+    "caption": "Depreciation and delay postpone finite-time divergence; saturation, rising difficulty and capped feedback remove it.",
+    "data": "illustrative",
+    "sources": [
+      "results/e10/constraints.json"
+    ],
+    "inputs_sha256": "8847e9d2b09e3cd9e98d99b3ce8f79f8092a736777a1cdcbf5a56842fbd485c5",
+    "svg": "figures/svg/F13.svg",
+    "png": "figures/png/F13.png"
+  },
+  {
+    "id": "F14",
+    "title": "Open versus closed frontier gap",
+    "caption": "A bounded, fluctuating lag. A capability lag is not a diffusion half-life.",
+    "data": "empirical",
+    "sources": [
+      "results/e13/frontier_lag.json",
+      "data/raw/epoch_benchmarked_models.csv"
+    ],
+    "inputs_sha256": "39462bf0d39c96fe882140be3851ae1743d5058f2b57b465e0c784be4ed29349",
+    "svg": "figures/svg/F14.svg",
+    "png": "figures/png/F14.png"
+  },
+  {
+    "id": "F15",
+    "title": "Multi-level benefits and externalities",
+    "caption": "Captured benefits drive private acceleration above the social optimum; internalising harms narrows but does not close the gap while catastrophe risk is shared.",
+    "data": "illustrative",
+    "sources": [
+      "results/e09/externalities.json"
+    ],
+    "inputs_sha256": "9e56afff8f4186356979810e210afe094d8b946baee1c0cbac28bea51ef1f178",
+    "svg": "figures/svg/F15.svg",
+    "png": "figures/png/F15.png"
+  },
+  {
+    "id": "F16",
+    "title": "Societal adaptation",
+    "caption": "Institutional responsiveness, not the technology path alone, determines the size of the gap.",
+    "data": "illustrative",
+    "sources": [
+      "results/e12/adaptation.json"
+    ],
+    "inputs_sha256": "d4353fe8fa567b2d70d6d3e1fa699da4b83fdf9c8152426fc85efb2359ddd521",
+    "svg": "figures/svg/F16.svg",
+    "png": "figures/png/F16.png"
+  },
+  {
+    "id": "F17",
+    "title": "Summary comparison of the four baselines",
+    "caption": "Signatures that distinguish the frameworks under identical base assumptions.",
+    "data": "illustrative",
+    "sources": [
+      "results/e14/frameworks.json"
+    ],
+    "inputs_sha256": "5a8e4a654b3e69496f24e406cc24ff968699f78a337c5495dd0fb861aa02311d",
+    "svg": "figures/svg/F17.svg",
+    "png": "figures/png/F17.png"
+  }
+]

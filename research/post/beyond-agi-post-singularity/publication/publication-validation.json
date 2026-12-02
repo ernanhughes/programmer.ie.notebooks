@@ -1,0 +1,207 @@
+{
+  "article": "publication/manuscript.md",
+  "html": "/home/claude/site/public/post/beyond-agi-post-singularity/index.html",
+  "failures": 0,
+  "checks": [
+    {
+      "check": "front matter draft = true",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "every citation resolves",
+      "ok": true,
+      "detail": "missing []"
+    },
+    {
+      "check": "every reference is cited",
+      "ok": true,
+      "detail": "uncited []"
+    },
+    {
+      "check": "reference numbering contiguous",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "every reference has a canonical link",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "no empty reference entries",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "all figures exist",
+      "ok": true,
+      "detail": "13 figures; missing []"
+    },
+    {
+      "check": "all notebook links point to existing notebooks",
+      "ok": true,
+      "detail": "13 notebooks; missing []"
+    },
+    {
+      "check": "no production debris",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "display math delimiters balanced",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "inline math delimiters balanced",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "number '788' matches e02/diffusion_table",
+      "ok": true,
+      "detail": "stored 787.9725235137474"
+    },
+    {
+      "check": "number '1,013' matches e02/diffusion_table",
+      "ok": true,
+      "detail": "stored 1013.247047787709"
+    },
+    {
+      "check": "number '4,725' matches e02/diffusion_table",
+      "ok": true,
+      "detail": "stored 4724.595390252092"
+    },
+    {
+      "check": "number '852' matches e02/diffusion_table",
+      "ok": true,
+      "detail": "stored 852.091758525044"
+    },
+    {
+      "check": "number '241.4' matches e02/diffusion_table",
+      "ok": true,
+      "detail": "stored 241.35939847795464"
+    },
+    {
+      "check": "number '0.941' matches e05/thresholds",
+      "ok": true,
+      "detail": "stored 0.9413321675420528"
+    },
+    {
+      "check": "number 'median of 5.7 months' matches e13/frontier_lag",
+      "ok": true,
+      "detail": "stored 5.683778234086242"
+    },
+    {
+      "check": "number '10.3 months in 2024' matches e13/frontier_lag",
+      "ok": true,
+      "detail": "stored 10.299794661190965"
+    },
+    {
+      "check": "number '4.9 months in 2025' matches e13/frontier_lag",
+      "ok": true,
+      "detail": "stored 4.944558521560575"
+    },
+    {
+      "check": "number '7.5 months if only' matches e13/frontier_lag",
+      "ok": true,
+      "detail": "stored 7.474332648870637"
+    },
+    {
+      "check": "number '5.9 index points' matches e13/frontier_lag",
+      "ok": true,
+      "detail": "stored 5.9474434333798465"
+    },
+    {
+      "check": "number 'about 4.6 months' matches e13/frontier_lag",
+      "ok": true,
+      "detail": "stored 4.571764132320055"
+    },
+    {
+      "check": "number '0.901' matches e11/governance",
+      "ok": true,
+      "detail": "stored 0.9009379868440465"
+    },
+    {
+      "check": "number '0.983' matches e11/governance",
+      "ok": true,
+      "detail": "stored 0.9833659099285665"
+    },
+    {
+      "check": "number '0.973' matches e11/governance",
+      "ok": true,
+      "detail": "stored 0.9732660857127907"
+    },
+    {
+      "check": "number 'nine rounds' matches e06/verification",
+      "ok": true,
+      "detail": "stored 9"
+    },
+    {
+      "check": "number '0.66' matches e14/frameworks",
+      "ok": true,
+      "detail": "stored 0.659356344764063"
+    },
+    {
+      "check": "number '17% of 200 rounds' matches e06/verification",
+      "ok": true,
+      "detail": "stored 0.1671425"
+    },
+    {
+      "check": "number '79% of the time' matches e06/verification",
+      "ok": true,
+      "detail": "stored 0.7931550000000002"
+    },
+    {
+      "check": "number '0.998' matches e11/governance",
+      "ok": true,
+      "detail": "stored 0.997797930518097"
+    },
+    {
+      "check": "number '0.64' matches e11/governance",
+      "ok": true,
+      "detail": "stored 0.6413225635172904"
+    },
+    {
+      "check": "number '21.9 to 10.0' matches e12/adaptation",
+      "ok": true,
+      "detail": "stored 21.917784640922438"
+    },
+    {
+      "check": "rendered: MathJax script present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "rendered: no escaped inline math",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "rendered: display math passed through",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "rendered: no <em> inside inline math",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "rendered: reference anchors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "rendered: figure tags",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "rendered: reproducibility anchor",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

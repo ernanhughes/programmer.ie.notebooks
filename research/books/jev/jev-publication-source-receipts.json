@@ -1,0 +1,178 @@
+[
+  {
+    "arxiv_id": "1706.03741",
+    "retrieved_version": "1706.03741v4",
+    "url": "https://arxiv.org/html/1706.03741v4",
+    "retrieved": "2026-11-10",
+    "sha256": "abd6da5108472f746aa2faae88ae9629ffa1b035d43b4726039f6de4c717eedc",
+    "characters": 62004
+  },
+  {
+    "arxiv_id": "1711.06664",
+    "retrieved_version": "1711.06664v3",
+    "url": "https://arxiv.org/html/1711.06664v3",
+    "retrieved": "2026-11-10",
+    "sha256": "956b533f8bc84a2cd68d7d703f55a0f131b60df374989939003d42dc4544ec1f",
+    "characters": 59516
+  },
+  {
+    "arxiv_id": "1901.07884",
+    "retrieved_version": "1901.07884v7",
+    "url": "https://arxiv.org/html/1901.07884v7",
+    "retrieved": "2026-11-10",
+    "sha256": "1fc7034af6731436f2b829cc4947dd1f7d630005f5a90376294d6f3559c7f566",
+    "characters": 45762
+  },
+  {
+    "arxiv_id": "2006.01862",
+    "retrieved_version": "2006.01862v3",
+    "url": "https://arxiv.org/html/2006.01862v3",
+    "retrieved": "2026-11-10",
+    "sha256": "dfe33f6fa8d1de1b92dac5543ca381cd6e069d9da7b55e30dc5c70b0999a04e4",
+    "characters": 140805
+  },
+  {
+    "arxiv_id": "2210.03629",
+    "retrieved_version": "2210.03629v3",
+    "url": "https://arxiv.org/html/2210.03629v3",
+    "retrieved": "2026-11-10",
+    "sha256": "613d2cea8a17cf571d0897874ad2f2d8fccaf5e26aa1306bc55b9fef7490b7fb",
+    "characters": 104842
+  },
+  {
+    "arxiv_id": "2211.09110",
+    "retrieved_version": "2211.09110v2",
+    "url": "https://arxiv.org/html/2211.09110v2",
+    "retrieved": "2026-11-10",
+    "sha256": "22339cb06fab6e3fbe3285a2ea0687733cc2a3bbe67803b524e557dfa2c48623",
+    "characters": 619060
+  },
+  {
+    "arxiv_id": "2211.10435",
+    "retrieved_version": "2211.10435v2",
+    "url": "https://arxiv.org/html/2211.10435v2",
+    "retrieved": "2026-11-10",
+    "sha256": "d7d1bf2f656580ce9e6b5f7fd5b236850c650fffc43ddbf7d0bbb715e0c2e70f",
+    "characters": 84424
+  },
+  {
+    "arxiv_id": "2302.04761",
+    "retrieved_version": "2302.04761v1",
+    "url": "https://arxiv.org/html/2302.04761v1",
+    "retrieved": "2026-11-10",
+    "sha256": "360871c58f707cd3808321301be3416553115c47bc212543fa45288df58db82c",
+    "characters": 75720
+  },
+  {
+    "arxiv_id": "2304.09542",
+    "retrieved_version": "2304.09542v3",
+    "url": "https://arxiv.org/html/2304.09542v3",
+    "retrieved": "2026-11-10",
+    "sha256": "8fff3e10d93fe0fc459388473ebaab2d1664d221621742177456f221ed565ccb",
+    "characters": 74319
+  },
+  {
+    "arxiv_id": "2305.05176",
+    "retrieved_version": "2305.05176v1",
+    "url": "https://arxiv.org/html/2305.05176v1",
+    "retrieved": "2026-11-10",
+    "sha256": "1c7aa13f6f9aff31dbd99566f9344a9c548945f29b250d225fe6ae222b74dc84",
+    "characters": 42469
+  },
+  {
+    "arxiv_id": "2307.03172",
+    "retrieved_version": "2307.03172v3",
+    "url": "https://arxiv.org/html/2307.03172v3",
+    "retrieved": "2026-11-10",
+    "sha256": "a637a6afb3e5f8634993cdc5c229c5459116d3b5e4e33e5826a9fc38a75a2608",
+    "characters": 62241
+  },
+  {
+    "arxiv_id": "2311.04934v2",
+    "retrieved_version": "2311.04934v2",
+    "url": "https://arxiv.org/html/2311.04934v2",
+    "retrieved": "2026-11-10",
+    "sha256": "2befcfffb6e01738b6bff3996ae8f20e8f06397cecba4c44d210222110b366de",
+    "characters": 66942
+  },
+  {
+    "arxiv_id": "2312.07104v2",
+    "retrieved_version": "2312.07104v2",
+    "url": "https://arxiv.org/html/2312.07104v2",
+    "retrieved": "2026-11-10",
+    "sha256": "8bca598e1dd48cdd0debdbfb4429ebc4d6d4d6e707e377eff760f24f8c6cad25",
+    "characters": 76364
+  },
+  {
+    "arxiv_id": "2403.05821",
+    "retrieved_version": "2403.05821v2",
+    "url": "https://arxiv.org/html/2403.05821v2",
+    "retrieved": "2026-11-10",
+    "sha256": "e619fe8e3f4b9e3dc9275df9f03b0c047e39c033ef22fd67d4de8ad2e0bd607c",
+    "characters": 74569
+  },
+  {
+    "arxiv_id": "2403.12031",
+    "retrieved_version": "2403.12031v2",
+    "url": "https://arxiv.org/html/2403.12031v2",
+    "retrieved": "2026-11-10",
+    "sha256": "9578ca93960a616d9319ebbcae3c7e631ca9d2b54a812a8873a9a37a1f5f6df2",
+    "characters": 63491
+  },
+  {
+    "arxiv_id": "2404.10136",
+    "retrieved_version": "2404.10136v1",
+    "url": "https://arxiv.org/html/2404.10136v1",
+    "retrieved": "2026-11-10",
+    "sha256": "5046bee4f321ef9a297a300f5a54f642e0d4be84c75925ef9b454dd1b0528b7b",
+    "characters": 106497
+  },
+  {
+    "arxiv_id": "2404.14618",
+    "retrieved_version": "2404.14618v1",
+    "url": "https://arxiv.org/html/2404.14618v1",
+    "retrieved": "2026-11-10",
+    "sha256": "286d0fcab7148d9467c765571619454f91923be68272f21071143a3169fa2681",
+    "characters": 67056
+  },
+  {
+    "arxiv_id": "2405.14696",
+    "retrieved_version": "2405.14696v2",
+    "url": "https://arxiv.org/html/2405.14696v2",
+    "retrieved": "2026-11-10",
+    "sha256": "9409fdd4417f8fa9f0ee89eef438931b53068149299cf9d7bfc008b4dca1f5c1",
+    "characters": 137950
+  },
+  {
+    "arxiv_id": "2405.14782",
+    "retrieved_version": "2405.14782v3",
+    "url": "https://arxiv.org/html/2405.14782v3",
+    "retrieved": "2026-11-10",
+    "sha256": "561fb1cd3a2ca6590070d0aed86d86402079211bb63f248f04679cbabcfa330c",
+    "characters": 126800
+  },
+  {
+    "arxiv_id": "2406.18665v4",
+    "retrieved_version": "2406.18665v4",
+    "url": "https://arxiv.org/html/2406.18665v4",
+    "retrieved": "2026-11-10",
+    "sha256": "5a73d0da69dc78a72f8e9557a5bfdf31e1fdf8fee38de5568853eed1d7f9f8d9",
+    "characters": 57295
+  },
+  {
+    "arxiv_id": "2407.11418v3",
+    "retrieved_version": "2407.11418v3",
+    "url": "https://arxiv.org/html/2407.11418v3",
+    "retrieved": "2026-11-10",
+    "sha256": "e006a22a7a81f2a037cec5d1d33dcc55b50920e3eda2990b68d6cba00c250154",
+    "characters": 103267
+  },
+  {
+    "arxiv_id": "2410.12189v3",
+    "retrieved_version": "2410.12189v3",
+    "url": "https://arxiv.org/html/2410.12189v3",
+    "retrieved": "2026-11-10",
+    "sha256": "1de0b21adf8ca95926d5b2e42103ad843bd77e52e559bfd90e23fb65bbbbadfb",
+    "characters": 147891
+  }
+]

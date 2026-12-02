@@ -1,0 +1,21 @@
+[project]
+name = "post-singularity"
+version = "0.1.0"
+description = "Reproducible models and experiments for POST-SINGULARITY-01 (Programmer.ie)"
+authors = [{name = "Ernan Hughes"}]
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.26", "scipy>=1.11", "pandas>=2.0", "matplotlib>=3.8", "sympy>=1.12"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "nbformat>=5.9", "nbclient>=0.10", "ipykernel>=6"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

@@ -1,0 +1,98 @@
+{
+  "experiments": {
+    "e01_rand_baseline": 1.2,
+    "e02_continuous_payoffs": 0.65,
+    "e05_repeated_games": 0.89,
+    "e06_verification": 0.13,
+    "e07_innovation_networks": 31.8,
+    "e08_concentration": 0.14,
+    "e09_externalities": 0.21,
+    "e10_constraints": 0.87,
+    "e11_governance": 0.0,
+    "e12_adaptation": 0.02,
+    "e13_empirical_diffusion": 0.84,
+    "e14_comparative_framework": 3.64
+  },
+  "artifacts": {
+    "results/e01/classification.json": {
+      "evidence_type": "analytical_identity",
+      "sha256_results": "36db00a406d06ccf1e417d26c7006a7958532a6482da2219d1ec20c11446f7bc"
+    },
+    "results/e02/diffusion_table.json": {
+      "evidence_type": "analytical_identity",
+      "sha256_results": "9f59fce9cd4128426e59f6a09aded3131edf4e5f64a4958c213572ac38ccd49e"
+    },
+    "results/e03/value_surface.json": {
+      "evidence_type": "analytical_identity",
+      "sha256_results": "8b0bc0a8830aee44e3135b94b240f65df4aa1aa6901680ec5668069b8db746b7"
+    },
+    "results/e04/acceleration_phase.json": {
+      "evidence_type": "analytical_identity",
+      "sha256_results": "8f05732c64a23d35a9eda1eb6d606e31b534343cdd91d9c3df0c299669017384"
+    },
+    "results/e04/trajectories.json": {
+      "evidence_type": "analytical_identity",
+      "sha256_results": "85cbd306d196532580762adaacaaef282b5289d391e8039e78d3ae73fb6ae0b1"
+    },
+    "results/e05/accounting_check.json": {
+      "evidence_type": "numerical_demonstration",
+      "sha256_results": "559a25c5af4ccbe6fe469a90787dac264acd6bc5c02fa1addad0c1d1e3c34e61"
+    },
+    "results/e05/state_dependence.json": {
+      "evidence_type": "simulation_outcome",
+      "sha256_results": "35f3fa886b26253663b93cfb3d9170b61c5a55e3f1c1c47e7f6704fa865c4967"
+    },
+    "results/e05/thresholds.json": {
+      "evidence_type": "mathematical_proposition",
+      "sha256_results": "b7b1b81fa32ab752cdbf77d7b7b58d5e9116afd17882bbceed0dfa2d0d7b6cd8"
+    },
+    "results/e05/tournament.json": {
+      "evidence_type": "simulation_outcome",
+      "sha256_results": "dd682e6340dd3544f93a2d45ace66737d3a37b5a7014f2a3d93599e619a642cc"
+    },
+    "results/e06/verification.json": {
+      "evidence_type": "simulation_outcome",
+      "sha256_results": "2b1e25bf456c1bcb46134f451d3b3bd3ce1b67ee16d890118a606050d35cd0e5"
+    },
+    "results/e07/networks.json": {
+      "evidence_type": "numerical_demonstration",
+      "sha256_results": "edbb9e085488a78b3eb931d837a6715bd3484c49a4107b9afdad30fd192cbba5"
+    },
+    "results/e08/counterexamples.json": {
+      "evidence_type": "analytical_identity",
+      "sha256_results": "ec102b5c244fdc82825c17012cabe21b17dfc900dd20c1b47fd0365027ed8dcf"
+    },
+    "results/e08/network.json": {
+      "evidence_type": "simulation_outcome",
+      "sha256_results": "bd4181da1a4c379fbb965d413922b1f615980909f0b4a8145d168e071557ac83"
+    },
+    "results/e08/two_player.json": {
+      "evidence_type": "mathematical_proposition",
+      "sha256_results": "8a892d7269f069b07c416f3d1021c4d98d52fdbe8fa208c5b45a04b353c4bd60"
+    },
+    "results/e09/externalities.json": {
+      "evidence_type": "illustrative",
+      "sha256_results": "9ea6317fd68e3dcb2316746ef445ee7f8e6ce3a8ceb1d3f1c1436d93b5ec0628"
+    },
+    "results/e10/constraints.json": {
+      "evidence_type": "simulation_outcome",
+      "sha256_results": "53ce9bf777e440c7291d1de2070051d558640516d193a62336d6c96582560c28"
+    },
+    "results/e11/governance.json": {
+      "evidence_type": "illustrative",
+      "sha256_results": "c6e5a0e81cf860283f14a59ff71ff08083d3ca8cee07f7b5713144880d37c348"
+    },
+    "results/e12/adaptation.json": {
+      "evidence_type": "illustrative",
+      "sha256_results": "55e2ae724ea02d0799de5c341a5cbe5b80c4d35eace490ad38a088d8db9c9552"
+    },
+    "results/e13/frontier_lag.json": {
+      "evidence_type": "empirical_estimate",
+      "sha256_results": "3fe7c004e8f0ce30c6f42d5d6c2c20e310dd4c65d95d1f2febb0a8b6edda7d2e"
+    },
+    "results/e14/frameworks.json": {
+      "evidence_type": "simulation_outcome",
+      "sha256_results": "47bfcaaf6ca6345a1899244b7f9946aa77855daf8a3f645ceec30a716ed76b5f"
+    }
+  }
+}
