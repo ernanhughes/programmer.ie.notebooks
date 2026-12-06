@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "id": "HKDF-001",
+  "claim": "For RFC 5869 HKDF-SHA-256, this educational wrapper passes caller salt and context through and derives the requested number of bytes. Its local API rejects non-byte inputs, non-integer lengths and lengths outside 0 through 255 * HashLen.",
+  "specification": "RFC 5869 (May 2010), sections 2.2–2.3 and Appendix A.1–A.3",
+  "sources": [
+    "https://www.rfc-editor.org/rfc/rfc5869.html",
+    "https://cryptography.io/en/50.0.1/hazmat/primitives/key-derivation-functions/#hkdf"
+  ],
+  "assumptions": [
+    "All inputs, failures and proposals concern a synthetic local wrapper using public fixtures.",
+    "The wrapper contract adds strict Python type checks. RFC 5869 does not define Python exceptions.",
+    "RFC vectors anchor the separate HMAC oracle. Both code paths can share lower-level cryptographic dependencies."
+  ],
+  "environment": "crypto-lab",
+  "verification": ["known-answer", "differential", "generated", "negative", "mutation", "regression", "lean"],
+  "resources": {"network_access": false, "verification_timeout_seconds": 60, "model_timeout_seconds": 180, "max_output_tokens": 480},
+  "evidence": {"preserve_failures": true, "preserve_test_results": true, "preserve_assumptions": true, "preserve_corrections": true}
+}

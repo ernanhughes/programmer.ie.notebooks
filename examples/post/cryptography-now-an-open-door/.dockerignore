@@ -1,0 +1,11 @@
+*
+!Dockerfile
+!requirements.txt
+!fixtures.json
+!investigation.json
+!verify.py
+!verified.lean
+!rejected.lean
+!bench.py
+!mathematics.py
+!lab.py

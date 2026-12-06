@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="th-t th-d">
+<title id="th-t">Cryptography: Now an Open Door</title>
+<desc id="th-d">A rotor cipher machine on the left, a doorway with a lattice grid inside beginning to open in the centre, and a computational lens on the right with a path of dots leading beyond the open door.</desc>
+<style>
+  text { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #1f2937; }
+  .t { font-size: 30px; font-weight: 700; }
+  .s { font-size: 22px; fill: #5b6472; }
+  .l { font-size: 24px; }
+  .lb { font-size: 24px; font-weight: 700; }
+  .sm { font-size: 22px; fill: #5b6472; }
+  .n { font-size: 22px; fill: #5b6472; font-style: italic; }
+  .big { font-size: 28px; font-weight: 700; }
+  .mono { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; }
+</style>
+<rect x="0" y="0" width="1600" height="900" fill="#fbfaf7"/>
+<rect x="20" y="20" width="1560" height="860" rx="28" fill="none" stroke="#e4e0d6" stroke-width="3"/>
+<circle cx="360" cy="450" r="190" fill="none" stroke="#3949ab" stroke-width="10"/>
+<circle cx="360" cy="450" r="150" fill="none" stroke="#3949ab" stroke-width="8"/>
+<circle cx="360" cy="450" r="110" fill="none" stroke="#3949ab" stroke-width="6"/>
+<line x1="535" y1="450" x2="550" y2="450" stroke="#3949ab" stroke-width="4"/>
+<line x1="529" y1="495" x2="544" y2="499" stroke="#3949ab" stroke-width="4"/>
+<line x1="512" y1="538" x2="525" y2="545" stroke="#3949ab" stroke-width="4"/>
+<line x1="484" y1="574" x2="494" y2="584" stroke="#3949ab" stroke-width="4"/>
+<line x1="448" y1="602" x2="455" y2="615" stroke="#3949ab" stroke-width="4"/>
+<line x1="405" y1="619" x2="409" y2="634" stroke="#3949ab" stroke-width="4"/>
+<line x1="360" y1="625" x2="360" y2="640" stroke="#3949ab" stroke-width="4"/>
+<line x1="315" y1="619" x2="311" y2="634" stroke="#3949ab" stroke-width="4"/>
+<line x1="273" y1="602" x2="265" y2="615" stroke="#3949ab" stroke-width="4"/>
+<line x1="236" y1="574" x2="226" y2="584" stroke="#3949ab" stroke-width="4"/>
+<line x1="208" y1="538" x2="195" y2="545" stroke="#3949ab" stroke-width="4"/>
+<line x1="191" y1="495" x2="176" y2="499" stroke="#3949ab" stroke-width="4"/>
+<line x1="185" y1="450" x2="170" y2="450" stroke="#3949ab" stroke-width="4"/>
+<line x1="191" y1="405" x2="176" y2="401" stroke="#3949ab" stroke-width="4"/>
+<line x1="208" y1="362" x2="195" y2="355" stroke="#3949ab" stroke-width="4"/>
+<line x1="236" y1="326" x2="226" y2="316" stroke="#3949ab" stroke-width="4"/>
+<line x1="272" y1="298" x2="265" y2="285" stroke="#3949ab" stroke-width="4"/>
+<line x1="315" y1="281" x2="311" y2="266" stroke="#3949ab" stroke-width="4"/>
+<line x1="360" y1="275" x2="360" y2="260" stroke="#3949ab" stroke-width="4"/>
+<line x1="405" y1="281" x2="409" y2="266" stroke="#3949ab" stroke-width="4"/>
+<line x1="448" y1="298" x2="455" y2="285" stroke="#3949ab" stroke-width="4"/>
+<line x1="484" y1="326" x2="494" y2="316" stroke="#3949ab" stroke-width="4"/>
+<line x1="512" y1="362" x2="525" y2="355" stroke="#3949ab" stroke-width="4"/>
+<line x1="529" y1="405" x2="544" y2="401" stroke="#3949ab" stroke-width="4"/>
+<circle cx="360" cy="450" r="56" fill="#dfe3f6" stroke="#3949ab" stroke-width="6"/>
+<rect x="210" y="660" width="300" height="40" rx="12" fill="#dfe3f6" stroke="#3949ab" stroke-width="5"/>
+<path d="M700,670 L700,320 Q700,250 810.0,250 Q920,250 920,320 L920,670" fill="#ffffff" stroke="#1f2937" stroke-width="7"/>
+<circle cx="730" cy="320" r="4.5" fill="#cfcabb"/>
+<circle cx="730" cy="362" r="4.5" fill="#cfcabb"/>
+<circle cx="730" cy="404" r="4.5" fill="#cfcabb"/>
+<circle cx="730" cy="446" r="4.5" fill="#cfcabb"/>
+<circle cx="730" cy="488" r="4.5" fill="#cfcabb"/>
+<circle cx="730" cy="530" r="4.5" fill="#cfcabb"/>
+<circle cx="730" cy="572" r="4.5" fill="#cfcabb"/>
+<circle cx="730" cy="614" r="4.5" fill="#cfcabb"/>
+<circle cx="770" cy="320" r="4.5" fill="#cfcabb"/>
+<circle cx="770" cy="362" r="4.5" fill="#cfcabb"/>
+<circle cx="770" cy="404" r="4.5" fill="#cfcabb"/>
+<circle cx="770" cy="446" r="4.5" fill="#cfcabb"/>
+<circle cx="770" cy="488" r="4.5" fill="#cfcabb"/>
+<circle cx="770" cy="530" r="4.5" fill="#cfcabb"/>
+<circle cx="770" cy="572" r="4.5" fill="#cfcabb"/>
+<circle cx="770" cy="614" r="4.5" fill="#cfcabb"/>
+<circle cx="810" cy="320" r="4.5" fill="#cfcabb"/>
+<circle cx="810" cy="362" r="4.5" fill="#cfcabb"/>
+<circle cx="810" cy="404" r="4.5" fill="#cfcabb"/>
+<circle cx="810" cy="446" r="4.5" fill="#cfcabb"/>
+<circle cx="810" cy="488" r="4.5" fill="#cfcabb"/>
+<circle cx="810" cy="530" r="4.5" fill="#cfcabb"/>
+<circle cx="810" cy="572" r="4.5" fill="#cfcabb"/>
+<circle cx="810" cy="614" r="4.5" fill="#cfcabb"/>
+<circle cx="850" cy="320" r="4.5" fill="#cfcabb"/>
+<circle cx="850" cy="362" r="4.5" fill="#cfcabb"/>
+<circle cx="850" cy="404" r="4.5" fill="#cfcabb"/>
+<circle cx="850" cy="446" r="4.5" fill="#cfcabb"/>
+<circle cx="850" cy="488" r="4.5" fill="#cfcabb"/>
+<circle cx="850" cy="530" r="4.5" fill="#cfcabb"/>
+<circle cx="850" cy="572" r="4.5" fill="#cfcabb"/>
+<circle cx="850" cy="614" r="4.5" fill="#cfcabb"/>
+<circle cx="890" cy="320" r="4.5" fill="#cfcabb"/>
+<circle cx="890" cy="362" r="4.5" fill="#cfcabb"/>
+<circle cx="890" cy="404" r="4.5" fill="#cfcabb"/>
+<circle cx="890" cy="446" r="4.5" fill="#cfcabb"/>
+<circle cx="890" cy="488" r="4.5" fill="#cfcabb"/>
+<circle cx="890" cy="530" r="4.5" fill="#cfcabb"/>
+<circle cx="890" cy="572" r="4.5" fill="#cfcabb"/>
+<circle cx="890" cy="614" r="4.5" fill="#cfcabb"/>
+<path d="M920,316 L1040,370 L1040,710 L920,670" fill="#d3ece8" stroke="#0f766e" stroke-width="6"/>
+<path d="M810.0,670 L1150,790 L1150,290 L810.0,370 Z" fill="#f5e6b8" fill-opacity="0.45"/>
+<rect x="1140" y="340" width="180" height="180" rx="30" fill="#d3ece8" stroke="#0f766e" stroke-width="7"/>
+<circle cx="1230" cy="430" r="56" fill="#ffffff" stroke="#0f766e" stroke-width="7"/>
+<circle cx="1230" cy="430" r="24" fill="#0f766e"/>
+<circle cx="1350" cy="440" r="10" fill="#0f766e"/>
+<circle cx="1408" cy="446" r="9" fill="#0f766e"/>
+<circle cx="1466" cy="452" r="8" fill="#0f766e"/>
+<circle cx="1524" cy="458" r="7" fill="#3f7d20"/>
+<circle cx="1582" cy="464" r="6" fill="#3f7d20"/>
+<path d="M560,430 C560,400 600,380 684,410" fill="none" stroke="#5b6472" stroke-width="5" stroke-dasharray="3 10"/>
+</svg>

@@ -1,0 +1,713 @@
++++
+title = "Cryptography: Now an Open Door"
+date = '2026-12-05T15:00:00Z'
+draft = true
+description = "What Enigma, Crypto AG and the December 2026 disclosures teach us about unequal knowledge, and how programmers can investigate cryptographic claims with AI and verify them independently."
+tags = ["AI", "Cryptography", "Security", "Quantum Computing", "Open Source", "Independent Verification"]
+categories = ["Essays"]
+author = "Ernan Hughes"
++++
+
+*“How easy it is to make people believe a lie, and how hard it is to undo that work again!”* — Mark Twain, 1906. [[1]](#ref-1)
+
+## Part I — The door we thought was closed
+
+### 1. What we know on 5 December 2026
+
+On 2 December 2026, the US National Security Agency asked owners, operators and vendors of US National Security Systems to accelerate their transition to post-quantum cryptography. AI companies had privately reported discoveries affecting some cryptography already in use. A joint statement from the NSA, CISA and the Office of the National Cyber Director assessed that recent AI advances did not pose a threat that was both immediate and widespread. [[2]](#ref-2) [[3]](#ref-3)
+
+On 5 December, OpenAI and Anthropic said their researchers had separately found weaknesses in the underlying mathematics of some deployed cryptography while testing unreleased models. The companies said the findings did not affect NIST's post-quantum standards, were unrelated to Anthropic's November lattice papers and posed no immediate threat to the public. Neither public statement identified the affected algorithms, published the methods or quantified the resources needed to use them. [[22]](#ref-22)
+
+We have enough information to make migration a priority. We still lack the information an independent cryptographer would need to make the same assessment of the private findings.
+
+Eleven years earlier, two cryptographers, Neal Koblitz and Alfred Menezes, examined an unexpected change in the NSA's recommendations concerning elliptic-curve cryptography. They considered several explanations, among them the possibility that the agency possessed cryptanalytic knowledge unavailable to the rest of the world. They called their paper *A Riddle Wrapped in an Enigma*. [[4]](#ref-4)
+
+On 4 December, an article discussed on Hacker News asked whether AI had rediscovered an attack on 256-bit elliptic curves that the NSA might have known about in 2015. The article points to Chrome's announced move away from ECDSA P-256 for certificate authorities. The change tells us what one browser will trust. The mathematical weakness behind the private disclosures and the date anyone first knew about it remain undisclosed. [[5]](#ref-5) [[22]](#ref-22) [[32]](#ref-32)
+
+There are two questions here. The first is whether a particular piece of cryptography has been compromised. The second is whether we should depend upon the assurances of an organisation that may possess knowledge of its weaknesses which we do not possess.
+
+The second interests me considerably more than the first.
+
+We are about to replace much of the technology upon which our digital security depends. Before accepting its replacement, I think we should examine what history tells us about the relationship between knowledge, complexity, security and power.
+
+### 2. What the machine has found
+
+In July 2026, Anthropic published AI-assisted research on HAWK and reduced-round AES. In November it published a separate set of papers on lattice problems. The three results answer different questions. [[6]](#ref-6) [[23]](#ref-23)
+
+| Target | Discovery | What it establishes |
+|---|---|---|
+| HAWK | An overlooked mathematical symmetry substantially reduced estimated attack costs | An AI-assisted investigation found a weakness in a proposed post-quantum signature scheme |
+| AES-128, reduced to seven rounds | An improvement to an existing cryptanalytic technique, estimated at 200–800 times on the studied attack | AI can produce original improvements even in extensively studied research areas |
+| Lattice problems, November 2026 | Four papers, including a theoretical quantum algorithm for certain lattice problems, with main results formalised in Lean | A change in the mathematical analysis under specified conditions. The UK's NCSC assessed that the result did not threaten deployed ML-KEM or ML-DSA. [[23]](#ref-23) |
+
+HAWK was a candidate, not an adopted production standard. Full AES-128 uses ten rounds, and the reported improvement against seven rounds does not break full AES. The reduced-round attack remains impractical. Cryptographer Matthew Green's analysis is useful here: improvements in theoretical cryptanalysis need to be understood in the context of their assumptions and resource requirements. [[7]](#ref-7)
+
+**HAWK.** The signing scheme relies on structured lattices. The question was how much work it takes to recover a signing key using the information the scheme makes available. Previous estimates treated a larger search as necessary. A previously overlooked symmetry meant that some cases represented equivalent work. Anthropic reports that the estimated cost at the smallest HAWK-256 parameter set fell from about 2⁶⁴ to 2³⁸ in its analysis. The search was still exponential. The model reviewed the literature, explored the mathematics with Python and Sage, and produced an executable end-to-end check. A human researcher directed the investigation, and Anthropic consulted academic cryptographers. One worker abandoned the idea another worker developed. [[6]](#ref-6)
+
+**Seven-round AES-128.** Earlier research traded memory for time by storing intermediate computations and identifying promising matches. Claude found a mathematical fingerprint that stayed the same across a group of guesses that earlier work had to handle separately. Removing that repetition made one part cheaper, while computing the fingerprint introduced a new cost. Anthropic reported a 200–800-fold improvement for the studied calculation, depending on how runtime was counted. The model worked in a harness that could retain hypotheses and run experiments. Human researchers spent several hundred hours scrutinising the result and preparing the paper. At this scale a change in one cost can leave the overall method unworkable. Green points to the still enormous chosen-data requirement. [[6]](#ref-6) [[7]](#ref-7)
+
+The November papers illustrate a second distinction. A machine-checked proof can establish a theorem about a precisely defined mathematical problem. To apply it to a standard, we still have to connect the proof's conditions to the parameters people actually deploy. The Cryptography Incident Review Group found that the new method improves how the estimated cost grows for certain much larger instances, while requiring vastly more computation at standardised parameters than other known methods. [[23]](#ref-23)
+
+**Structured lattices.** The central question is whether adding useful algebraic structure to a lattice also creates shortcuts. That structure is one reason the public keys and computations in ML-KEM are manageable. The leading November paper concerns the growth of the work as certain instances scale and uses a quantum computational model. The same release contains reductions that strengthen the theoretical case for some unstructured lattice constructions. Anthropic attributes the findings and formalisation to AI models. The separate cryptographer assessment does a different job from Lean. It asks which statement a deployed system actually relies on and what the resources would be at the sizes it uses. [[23]](#ref-23)
+
+**Elliptic-curve parameter provenance.** This was a question about a historical process. An oral account pointed researchers towards memorable phrases hashed to produce seeds. The model instead identified patterns consistent with a vintage pseudorandom generator. For the prime-field seeds it used lattice methods to reconstruct candidate internal states. The generator then reproduced all the public seed bytes. Valsorda independently implemented the reconstruction in Go and checked how candidate seeds were filtered. The open question concerns several selection decisions and base points. The experiment later in this article reproduces one output of the public generator recipe. [[18]](#ref-18)
+
+But consider what *has* happened. We have built a machine that can investigate sophisticated cryptographic constructions and produce results that had escaped earlier investigation. The significance is not that every lock has suddenly opened. It is that we have developed another means of examining the locks, and that means is improving.
+
+In [*The End of Intelligence*](/post/end-of-intelligence/) I argued that the intelligence available to an individual is no longer limited to the intelligence the individual possesses. Cryptography provides a particularly interesting application of that principle. Much of the intellectual work needed to understand, question and investigate a mathematical construction can now be undertaken with the assistance of a machine.
+
+**The cost of asking whether something is secure is changing.**
+
+### 3. The telephone that was already tracked
+
+We have all seen the scene in a film. A suspect makes a telephone call. A detective is told to keep the caller talking while technicians establish the location. The suspect hangs up a second too early, and the police are unable to find him.
+
+It makes for entertaining television. Now think about the technology.
+
+For a mobile network to deliver a call to a telephone, it needs to maintain information about how to reach that telephone. A connected device communicates with the network as part of ordinary operation, not just when someone is speaking. The US Federal Communications Commission has explicitly discussed location information generated when no call or active data connection is in progress. [[8]](#ref-8)
+
+The network does not necessarily know the telephone's exact geographical coordinates. The precision of its information varies, and the police may need legal authorisation, access to the operator's records or additional measurements. Older telephone systems also presented different technical problems. But these are different questions from whether location-related information exists.
+
+Much of it is a consequence of providing the service in the first place.
+
+There need not be a conspiracy behind the film scene. A dramatic convention can outlive the technology that inspired it. What interests me is how readily we accept the representation without examining the mechanism.
+
+Programmers should recognise this problem. A system has a user interface, a set of advertised capabilities and an underlying implementation. The three are not the same thing. What the user can see does not establish what the operator can see.
+
+Before asking how difficult it is to open a door, it is worth establishing whether the door is actually closed.
+
+## Part II — The history of the open door
+
+### 4. Enigma and the wrong calculation
+
+In 1932, Polish mathematician Marian Rejewski began successfully reconstructing the workings of the German military Enigma machine using mathematics and intelligence material. His colleagues Jerzy Różycki and Henryk Zygalski developed further methods. In 1939 the Polish Cipher Bureau shared its work with Britain and France. British and Allied researchers subsequently expanded the capability enormously. The extent of the wartime Ultra programme remained largely unknown publicly until the 1970s. [[9]](#ref-9)
+
+The most interesting part of the story for a programmer is not the number of people employed or the machinery they constructed. It is the difference between the problem the Germans believed an adversary faced and the problem the cryptanalysts actually solved.
+
+Enigma had an enormous number of possible configurations. But a configuration count is not a proof that every possible configuration must be examined separately. The machine was a system of mathematical permutations with structural constraints. Its operation, the procedures surrounding it and the predictable characteristics of some messages provided information that could eliminate possibilities. The Allies combined mathematical insight with engineering, intercepted communications and operational intelligence.
+
+Here is a deliberately simple example of the distinction. Suppose we want the sum of the first trillion positive integers. One implementation requires a trillion additions:
+
+```python
+def sum_iterative(n):
+    total = 0
+    for i in range(1, n + 1):
+        total += i
+    return total
+```
+
+Another uses a relationship between the numbers:
+
+```python
+def sum_structural(n):
+    return n * (n + 1) // 2
+```
+
+The second uses a fixed number of arithmetic operations, although the cost of those operations depends on the size of the integers. We do not need a trillion iterations. We do not need a data centre to carry them out. We have changed our understanding of the problem.
+
+This is not a demonstration of an attack on modern cryptography. It illustrates the error in treating the computational requirements of an existing solution as an inherent property of the problem.
+
+**The number of possible solutions is not necessarily the cost of finding one.**
+
+The other lesson of Enigma is that a discovery can remain strategically valuable for years because others do not know it has been made. The wartime decrypts remained secret long after the fighting ended. Winterbotham's *The Ultra Secret* brought much wider attention to the programme in 1974. Crypto AG provides a well-documented case of what happens when an intelligence service can shape the equipment other people rely on. [[9]](#ref-9) [[10]](#ref-10)
+
+### 5. Selling the lock and keeping the key
+
+Crypto AG was a Swiss company selling encryption equipment to governments. Its location in a neutral country was a useful part of its appeal. From 1970, the American CIA and West German BND secretly owned the company together. The operation continued in different ownership arrangements for decades. Some of the equipment supplied to customers had been deliberately compromised to enable intelligence collection. The operation became widely known in 2020. [[10]](#ref-10)
+
+Think about this from the perspective of a government purchasing the equipment.
+
+It buys a complicated technological system from a reputable company. It cannot readily evaluate all the mathematics or circuitry. It employs specialists, pays for equipment and builds its communications around the product. It believes it has acquired security. In reality it has acquired a dependency upon organisations with an interest in its lack of security.
+
+This is not a theory about what intelligence agencies might do. It is a documented example of what they did.
+
+It also illustrates why merely examining an algorithm is insufficient. We need to know about the implementation, the parameters, the supply chain, the ownership of the supplier and the information available to those controlling it.
+
+### 6. History does not need to be invented
+
+The following examples concern several different mechanisms. Some involve deliberate weakening, others secret discoveries or public failures of mathematical assumptions. I include the distinctions because I am interested in understanding the pattern, not in making every event fit the same accusation.
+
+| Period | Example | What it demonstrates |
+|---|---|---|
+| 1932–1945 | Enigma | Structural cryptanalysis and concealed capability can defeat confidence in a large keyspace. [[9]](#ref-9) |
+| 1940s | Lorenz and Colossus | Classified electronic computing helped analyse a separate German cipher system. [[24]](#ref-24) |
+| 1970–1973 | Classified public-key research | British intelligence developed major public-key concepts before their independent public rediscovery; its work was disclosed in 1997. [[11]](#ref-11) |
+| From 1970 | Crypto AG | A trusted supplier can deliberately compromise the security of its customers. [[10]](#ref-10) |
+| 1990s | Export-grade encryption | Government restrictions on cryptographic strength can leave weaknesses in deployed products for years. [[12]](#ref-12) |
+| 2006–2014 | Dual_EC_DRBG | Public specifications can contain parameters that create credible concerns about privileged access. NIST eventually withdrew the algorithm. [[13]](#ref-13) |
+| 2013 | Snowden disclosures | Surveillance can bypass encryption through metadata, infrastructure and other parts of a system. [[14]](#ref-14) |
+| 2015 | Logjam | Legacy export restrictions and shared mathematical parameters can undermine the security of a widely used protocol. [[12]](#ref-12) |
+| 2021 | GEA-1 | Independent research found strong evidence of intentional weakening of a telecommunications cipher to 40-bit security. [[15]](#ref-15) |
+| 2022 | SIKE | An efficient classical mathematical attack defeated a candidate intended for the post-quantum era. [[16]](#ref-16) |
+| 2023 | TETRA:BURST | Independent examination of secret radio encryption algorithms revealed serious security weaknesses; the industry acknowledged TEA1's effective key length was reduced to 32 bits for export reasons. [[17]](#ref-17) |
+| 2026 | AI-assisted cryptanalysis | Machines can discover previously overlooked weaknesses in mathematical constructions. [[6]](#ref-6) |
+
+These events do not establish that all cryptography is deliberately weakened. They establish that the public understanding of technological security can be substantially different from the capabilities of parties possessing additional knowledge or access.
+
+They also show something more encouraging. Independent research exposed weaknesses in GEA-1, TETRA and SIKE. Public scrutiny led to the withdrawal of Dual_EC_DRBG. The IETF's reflections a decade after Snowden document efforts to improve the privacy of internet protocols. [[14]](#ref-14) These are examples of investigation working, not reasons to abandon it.
+
+A useful investigation can resolve a suspicion as well as substantiate one. In October 2026, AI-assisted work recovered a timestamp-based recipe for the seeds of five NIST prime-field elliptic curves. Filippo Valsorda independently implemented the recipe and argues that the limited freedom it allowed undermines a specific proposed way of selecting weak curves. Some viable candidates were skipped for reasons the researchers could not explain, and the origin of several base points remains open. [[18]](#ref-18)
+
+The result matters precisely because it provides evidence with which to replace speculation.
+
+## Part III — Recognising the pattern
+
+### 7. Who is telling you?
+
+The first thing I want to know when somebody tells me about a technology is not how intelligent they are. It is what their relationship to that technology is.
+
+An organisation selling quantum computers has a commercial interest in their future utility. An organisation selling AI services has an interest in their adoption. An intelligence agency has responsibilities which include acquiring information and preserving capabilities that give it an advantage. A standards organisation has different responsibilities again. These interests can coexist with honest research and useful public guidance. They are nevertheless relevant to how we evaluate a claim.
+
+Consider the position of a small country acquiring technology to protect its communications. The recommendation of a foreign intelligence agency may be perfectly sound. But the agency's responsibility to its own country is not the same as a responsibility to protect the small country's secrets. It would be extraordinary to make the security of one contingent upon assuming those interests are identical.
+
+Nor does the intelligence organisation need to have designed every algorithm in use. Influence over the parameters, implementations, defaults, procurement arrangements or timing of a migration can be consequential without control over the original invention.
+
+There is a useful security engineering principle here. We should design for the possibility of conflicting interests, not wait until we have proved that someone has acted upon them.
+
+**A conflict of interest is a reason to require independent evidence, not proof that the claim is false.**
+
+### 8. Complexity, secrecy and control
+
+There are several different properties of a technology that we tend to discuss as though they were one.
+
+| Property | Question |
+|---|---|
+| Complexity | How difficult is it to understand? |
+| Hidden complexity | Is the information necessary to understand it available? |
+| Secrecy | Who possesses information that others do not? |
+| Control | Who decides how it operates, who can examine it and which alternatives are available? |
+| Verifiability | Can someone independent establish whether the claimed result is real? |
+| Dependency | What does it cost to stop using it? |
+
+Complexity itself is not a problem. There are genuinely difficult ideas. Mathematics is a remarkably effective language for expressing them precisely. A long mathematical paper is not evidence that somebody is concealing something.
+
+The problem arises when difficulty becomes a substitute for evidence. We are told a technology is secure, pointed towards an enormous body of specialist literature, and left with the impression that questioning its security is an activity reserved for a particular class of people.
+
+For most of us, the cost of checking has historically been prohibitive. We have neither the time to acquire the relevant expertise nor the resources to employ a team of people who possess it. We accept an approximation: an institution we recognise has examined the system and considers it suitable.
+
+That can be a sensible decision. Much of civilisation depends on the ability to delegate work to people who know more than we do. But delegation becomes a vulnerability when it is impossible to check the delegated work, and when the party controlling the evidence stands to benefit from the result we accept.
+
+Once an organisation has built its software, infrastructure and procedures around a technology, it also acquires a reason not to discover that the technology was a mistake. There is a cost to changing it, a cost to explaining the change and sometimes a cost to the reputation of the people who selected it.
+
+The pattern I want us to recognise is not simply the existence of secrecy. It is the combination of authority, hidden knowledge, difficulty of verification and dependence upon the party whose claims we are being asked to accept.
+
+### 9. What does secure mean?
+
+A great deal of misunderstanding disappears once we distinguish several statements.
+
+| Statement | What we can reasonably conclude |
+|---|---|
+| No publicly known practical attack | A practical attack has not been publicly established within the stated scope. |
+| A security reduction | Security follows under specified mathematical assumptions and an attack model. |
+| An open specification | The design can be examined; it does not follow that every property has been discovered. |
+| An open implementation | The code is available; it does not follow that the deployed binary corresponds to it. |
+| An approved standard | A defined approval process has been satisfied. |
+| Independently reproduced | A separate party has established the reported result under stated conditions. |
+
+Cryptography also includes information-theoretic guarantees under strict conditions, so it would be incorrect to say that all security is merely an absence of known attacks. Much of the public-key cryptography we depend upon, however, relies on computational assumptions about particular mathematical problems.
+
+There is a difference between proving a relationship between two mathematical propositions and establishing that the assumptions upon which the relationship depends hold in the world.
+
+A security claim has a scope. What happens when we encounter a new method, a flawed implementation, a biased source of randomness, a different attack model or privileged access to a component outside that scope?
+
+The interesting word is *known*. Known to whom? Under what conditions? At what time?
+
+### 10. A more useful model
+
+Suppose a technology has a publicly estimated attack cost, and another party privately discovers a substantially cheaper way to defeat it. The difference creates an opportunity. Whether that opportunity can be exploited depends upon more than the mathematical discovery.
+
+| Condition | Why it matters |
+|---|---|
+| Unequal capability | One party can do something other parties do not know it can do. |
+| Verification gap | Users cannot readily discover the difference themselves. |
+| Incentive to withhold | Disclosing the capability would end or reduce its value. |
+| Dependency | Users cannot quickly replace the affected technology. |
+| Influence over deployment or disclosure | A party can prolong or magnify exposure by shaping defaults, access or migration timing. |
+
+Not all five are necessary in every case. They are dimensions of risk, not a proof of wrongdoing. Crypto AG provides evidence across many of them. A public research competition that identifies and removes a weak candidate before it is deployed represents a very different situation, even though it also involves complex mathematics and powerful institutions.
+
+One way to investigate the model is to compare when organisations retire technologies from their own sensitive systems with when they recommend that others do the same. A difference is not proof of secret knowledge; security requirements differ. But the chronology is observable, alternative explanations can be considered, and the question is much more useful than speculation about what unnamed researchers might know.
+
+## Part IV — Intelligence and the reconstruction of the walls
+
+### 11. The machine that did not want to look
+
+Of all the details in the Anthropic cryptanalysis research, the one I find most interesting concerns the investigation of AES.
+
+The model initially resisted investigating the target. It reasoned that AES had been studied so extensively that there was little prospect of finding a worthwhile improvement. The researchers encouraged it to continue rather than select an easier problem. It eventually found an improvement. During the HAWK investigation, one agent abandoned a promising line of research while another pursued it successfully. [[6]](#ref-6)
+
+We should think about that.
+
+In *The End of Intelligence*, I called humanity's recorded representation of reality X. A model learns from that representation. It gains an enormous amount of useful knowledge, but it can also inherit its assumptions, mistakes and expectations about what is possible.
+
+Here we have a practical example of the danger. The machine had acquired an expectation from the field's accumulated experience. That expectation influenced whether it would apply its intelligence to the problem at all.
+
+I do not know whether the precise psychological mechanism in a machine is the same as the one that operates in a person. The observable result is enough: a promising investigation was nearly not undertaken.
+
+What changed was the application of intelligence. The researchers directed the system to persist, supplied tools and a research environment, and gave it opportunities to test its ideas.
+
+This is why I am interested in research harnesses rather than simply asking a model for an opinion. An opinion is cheap. A process that can explore alternatives, preserve evidence and test the result is considerably more useful.
+
+### 12. The cost of knowing
+
+There is a complication. AI can generate candidate discoveries more quickly than we can necessarily evaluate them.
+
+Anthropic estimated the HAWK discovery effort at roughly $100,000 in API usage. Its AES work required substantial subsequent human effort to understand and validate the result. [[6]](#ref-6) These are not yet investigations every programmer can reproduce on a laptop.
+
+The distinction is important. There are at least four different costs.
+
+| Cost | What we pay for |
+|---|---|
+| Understanding | Learning enough about a problem to formulate questions |
+| Discovery | Finding a promising new result |
+| Verification | Establishing that the result is correct and relevant |
+| Independence | Acquiring the tools, data and access needed to do the other three without a particular supplier |
+
+AI is reducing some of these costs. It does not follow that they are all falling at the same rate. A system capable of generating a thousand plausible mathematical arguments may create a very large verification problem.
+
+This suggests that some of the most important AI research will concern verification: the integration of mathematical proof systems, executable experiments, independent implementations, adversarial testing and the preservation of evidence.
+
+I want to be able to give a problem to an intelligence, have it investigate the problem and have another process establish whether the investigation has produced something worthwhile. I do not want the second process simply to ask the same intelligence whether it is correct.
+
+### 13. Quantum: the next wall?
+
+Consider the word *quantum*. It appears in descriptions of computers, cryptography, communications and a great deal of commercial material. The word tells us something about the scientific principles involved. It does not establish the utility, maturity or security of the product being described.
+
+There are several separate things we should examine.
+
+| Claim | Evidence I would want |
+|---|---|
+| A quantum computer performs a particular calculation | The experiment, its error model and independently reproduced results |
+| It performs useful work better than classical alternatives | A comparison with the best relevant classical methods, including total cost |
+| It will defeat deployed public-key cryptography | A credible account of required logical qubits, error correction, circuit resources and operating conditions |
+| A replacement algorithm resists quantum attacks | The mathematical assumptions, public analysis, resource estimates and implementation evidence |
+
+Quantum computing is a real area of experimental science, and Shor's algorithm establishes an important theoretical threat to widely used public-key methods given a sufficiently capable fault-tolerant quantum computer. [[19]](#ref-19) Neither fact establishes that any particular commercial roadmap will be realised on schedule.
+
+Post-quantum cryptography runs on ordinary computers. NIST published its initial standards in 2024 after a public process of proposals and cryptanalysis. Its final transition report followed in October 2026. The migration was already under way before the December advisory. [[20]](#ref-20) [[25]](#ref-25)
+
+That is an important opportunity. We do not need to own a quantum computer to examine the software, inspect its parameters, investigate classical attacks or evaluate much of the mathematics behind it. Some claims about quantum attacks require specialised expertise or resources to verify experimentally, and we should acknowledge that distinction.
+
+SIKE should be a particularly useful reminder. It was designed to withstand quantum attackers and was defeated by classical mathematics while still a candidate. [[16]](#ref-16) The open process helped discover the problem before standardisation.
+
+I am not arguing that we should refuse to migrate to post-quantum cryptography. There are legitimate reasons to prepare for future threats. I am arguing that we should examine the proposed replacement at least as carefully as we examine the technology it replaces.
+
+**A new name, more complicated mathematics and another recommendation from a prestigious institution do not remove the need for independent verification.**
+
+#### The mathematics we now depend upon
+
+Take a browser connecting to a bank. One mechanism establishes a shared secret, another authenticates the server and a third protects the application data. A hash or key derivation function may be involved at several points. Asking which *encryption algorithm* the connection uses can hide most of the interesting dependencies. [[26]](#ref-26) [[27]](#ref-27)
+
+| Family | What we use it for | What we rely on |
+|---|---|---|
+| RSA | Signatures and, in other protocols, public-key encryption | A modular operation with a trapdoor derived from a factorisation. Factoring the modulus gives away the private key. The security claim depends on the construction around that operation, such as PSS or OAEP. |
+| Finite-field Diffie–Hellman and elliptic-curve Diffie–Hellman | Agreement on a shared secret | Both parties can combine their own secret with the other's public value to reach the same result. Computing the shared secret from the public values alone is assumed difficult in the chosen group. |
+| ECDSA and EdDSA | Digital signatures | Elliptic-curve group operations and scheme-specific assumptions. An implementation must also handle secret-dependent computations, nonce derivation or generation, and input validation correctly. |
+| AES | A symmetric block cipher, used in constructions such as AES-GCM for authenticated encryption | Public rounds of substitution and mixing keyed by a secret. The security of the deployed construction also depends on how it uses nonces and authenticates data. |
+| SHA-2 and SHA-3 | Hashes used in commitments, signatures and other constructions | Public transformations designed to make it expensive to find a preimage or collision. These are distinct properties. An ordinary unkeyed hash offers anyone the same ability to compute the digest. |
+| ML-KEM, FIPS 203 | Key establishment | Structured noisy equations related to Module Learning With Errors. Encapsulation produces a ciphertext and a shared secret. The recipient uses its private key to derive the same secret. |
+| ML-DSA and SLH-DSA, FIPS 204 and 205 | Digital signatures | ML-DSA uses module-lattice assumptions. SLH-DSA builds signatures from hash functions and trees, providing a different mathematical basis for the same job. |
+| HQC | Code-based key establishment, selected by NIST for standardisation | Security is tied to the difficulty of decoding noisy codewords in the relevant structured setting. It gives key establishment a different mathematical basis from ML-KEM. |
+
+[[20]](#ref-20) [[26]](#ref-26) [[28]](#ref-28)
+
+You can see the difficulty a lattice scheme tries to create in miniature. Given `7s = 12 mod 17`, multiply both sides by 5, the modular inverse of 7, and get `s = 9`. If the published value includes a small unknown error, `7s + e = 12 mod 17`, that calculation no longer gives a unique secret. With `e` in `{-1, 0, 1}`, the candidates for `s` are 14, 9 and 4. A real learning-with-errors problem uses many equations, a secret with many coefficients, and a specified distribution for the errors. The little calculation illustrates the role of noise. Security estimates for ML-KEM depend on its actual structure and parameter set. [[26]](#ref-26) [[28]](#ref-28)
+
+This is also why a key length can mislead. A 256-bit elliptic-curve scalar and an AES-256 key both take 32 bytes to represent. For a typical curve of that size, generic classical discrete-log algorithms take on the order of 2¹²⁸ group operations. Exhaustive classical AES-256 key search has a space of 2²⁵⁶ keys. For post-quantum schemes, read the parameter set and the security category's reference problems, along with the time, memory, data and quantum resources used in the estimate. A number without the work it represents is easy to misread. [[26]](#ref-26) [[28]](#ref-28)
+
+#### From arithmetic to a security assumption
+
+A remainder gives us a finite number system. In arithmetic modulo 17, 18 and 1 represent the same number. Reversing multiplication by 7 is easy there because 5 is its inverse. Python can verify that as well as perform large modular powers efficiently. In the following calculation an input of 6 becomes a public result of 8. The inverse question is which exponent produced 8. The small modulus makes it easy to try the possibilities. The discrete-log assumption concerns carefully chosen groups whose sizes make that approach prohibitively expensive. [[26]](#ref-26) [[33]](#ref-33)
+
+```python
+assert pow(7, -1, 17) == 5
+assert pow(5, 6, 23) == 8
+assert 13 * 17 == 221
+```
+
+In the last line I gave Python the two factors. Given 221 alone, it would have to find them. Every integer greater than one has a unique prime factorisation up to order. That theorem establishes that the answer exists. It supplies no fast factorisation algorithm. RSA uses a modulus built from primes so that the party with the factorisation can construct a private exponent. If finding those primes becomes cheap at the deployed modulus sizes, that RSA key can no longer protect its intended use. The number of bits in the modulus describes the input size. The best algorithm and the hardware determine the work and time needed. [[19]](#ref-19) [[26]](#ref-26)
+
+An elliptic curve gives us a different group. For a tiny curve defined by `y² = x³ + 2x + 2 mod 17`, the point `(5, 1)` is on the curve. Doubling it gives `(6, 3)`. The slope calculation uses a modular inverse. By repeatedly doubling and adding points, we can compute `Q = kP` without doing `k` additions. The hard question is to recover `k` from the points `P` and `Q` in a suitable large group. The group arithmetic is exact. The cost of the best way to reverse scalar multiplication is an estimate based on known algorithms and the curve's structure. [[26]](#ref-26) [[33]](#ref-33)
+
+A lattice is a set of points formed by taking integer combinations of basis vectors. Two basis vectors such as `(4, 0)` and `(1, 5)` generate a grid of points that includes `(-3, 5)`. A useful basis might make short vectors apparent. In hundreds of dimensions with an inconvenient basis, even finding a sufficiently short vector can be hard. Learning With Errors adds a related difficulty. Noisy samples hide the secret that plain linear algebra would recover. A security reduction is a conditional argument linking a scheme's security game to a mathematical problem. Its direction, error distribution and parameter range matter. An improvement for a particular structured problem can change that scheme's cost estimate without changing every construction that uses a lattice. [[23]](#ref-23) [[26]](#ref-26) [[28]](#ref-28)
+
+With hashes the inverse question comes in two forms. Given a digest, finding a message that produces it is a preimage problem. If either message is yours to choose, finding two with equal digests is a collision problem. For an ideal `n`-bit hash, generic classical searches have roughly 2ⁿ and 2ⁿ⁄² work respectively. The second benefits from comparing every new digest with many earlier ones. Truncate SHA-256 to a byte and collisions become routine. That experiment changes the output space and makes the distinction visible. The same reasoning does not establish that the real hash behaves ideally. [[26]](#ref-26) [[34]](#ref-34)
+
+[Mathematical notes and worked calculations](/examples/cryptographic-intelligence/mathematics.md)
+
+#### What changes in a real connection
+
+A sufficiently capable fault-tolerant quantum computer running Shor's algorithm could recover secrets from the public values in classical Diffie–Hellman, even when both sides used fresh ephemeral keys. That gives an adversary a reason to store encrypted sessions today if the data will still be valuable in the future. Signatures have a different timeline. A future ability to forge signatures threatens things such as software updates and device identity when the corresponding verification keys are still trusted. [[19]](#ref-19) [[25]](#ref-25) [[26]](#ref-26)
+
+Symmetric encryption faces a different analysis. Grover's algorithm gives an idealised quadratic speed-up for generic key search. Assessing that speed-up for AES requires counting the cost of implementing the cipher in a quantum circuit and running it repeatedly. This is one reason the immediate engineering focus is on replacing vulnerable public-key mechanisms while continuing to use appropriately specified symmetric ones. [[25]](#ref-25) [[26]](#ref-26)
+
+TLS 1.3 now has a standardised hybrid group, `X25519MLKEM768`, that combines secrets from X25519 and ML-KEM-768. The protocol is designed to preserve key establishment security if one component remains secure under the construction's assumptions. TLS negotiates authentication separately. The client key share grows from 32 bytes for X25519 to 1,216 bytes for the hybrid group. I would test the negotiated group and measure what happens across real network paths, including proxies and legacy peers. [[27]](#ref-27)
+
+### 14. The reconstruction of the walls
+
+Imagine that you belong to an organisation whose advantage depends upon knowledge other organisations cannot readily acquire. A new technology reduces the cost of acquiring that knowledge. What happens to your incentive to preserve the advantage?
+
+It does not disappear merely because one means of preserving it has become less effective.
+
+I would expect the mechanisms through which exclusive capability is maintained to change. Some possible changes are already familiar from the commercial computing industry.
+
+| Old barrier | Possible replacement |
+|---|---|
+| Scarce mathematical expertise | Exclusive access to the strongest research models |
+| Inaccessible technical literature | Proprietary data and unpublished results |
+| Difficulty constructing an experiment | Dependence on specialised hardware or a remote service |
+| Difficulty discovering a result | Difficulty independently verifying it |
+| Dependence on an approved technology | Dependence on a provider controlling its replacement |
+
+There are legitimate reasons for some of these barriers. Building hardware costs money. Responsible disclosure may require temporary secrecy to give users time to protect themselves. Research tools can be misused. The fact that access is restricted does not establish that the restriction is intended to deceive.
+
+But the *effect* of a restriction on independent investigation is something we can examine regardless of the motivation behind it.
+
+This is also an argument about AI itself. The companies that produce the strongest models may become among the first organisations to learn about weaknesses in the technologies the rest of us use. The recent private disclosures illustrate that possibility. A company can publish research while retaining exclusive access to the machine that produced it.
+
+We should apply the same questions to the AI company that we apply to the intelligence agency. It is no solution to exchange dependence on one authority for dependence on another.
+
+In *The End of Intelligence* I described this problem as the enclosure of intelligence. The democratisation of intellectual capability does not automatically guarantee the democratisation of access to it. Cryptography demonstrates why the distinction matters.
+
+## Part V — Look elsewhere
+
+### 15. Three red flags
+
+I use three questions to bring this argument down to something we can apply to the technologies we encounter.
+
+**The first is the source.** Who is making the claim? What interests do they have in its acceptance? Do they possess information that we cannot obtain? Is their authority being offered in place of evidence?
+
+**The second is the technology.** Can we inspect the design, understand the assumptions, reproduce the results and run the relevant tests independently? Are the parts of the system that we cannot inspect precisely the parts upon which the claimed security depends?
+
+**The third is the reconstruction of barriers.** As independent investigation becomes more achievable, are we being directed towards technologies whose important claims are harder to investigate? Can we use alternative hardware, software, models or service providers? Who controls our ability to leave?
+
+These questions are not a test of whether an organisation is good or bad. They are a test of how much of our security depends upon trusting it.
+
+If the answers are satisfactory, we have increased our confidence through investigation. If the answers are unsatisfactory, we have identified a reason to look elsewhere. We need not first prove a conspiracy.
+
+### 16. The open solution
+
+What would I want from a cryptographic system today?
+
+I would want the mathematical construction and its assumptions to be publicly available. I would want to know how its parameters were generated. I would want independently developed implementations, test vectors, reproducible builds and the ability to investigate what the deployed software actually does. I would want alternatives based on different mathematical assumptions, and an architecture that permits migration when a weakness emerges.
+
+Open projects such as Open Quantum Safe provide a useful environment for exploring multiple post-quantum constructions. Its liboqs library is a research and prototyping tool rather than a blanket recommendation for protecting sensitive production systems. [[21]](#ref-21) The point is to develop independent capability, not substitute experimental cryptography for mature and maintained production software.
+
+Different families of constructions are worth investigating. The lattice-based ML-KEM standard, the hash-based SLH-DSA signature standard and the code-based HQC algorithm selected for future standardisation illustrate that there is more than one mathematical approach. These are not interchangeable primitives: key establishment and signing serve different purposes. [[20]](#ref-20) Within each purpose, appropriately reviewed hybrid designs and cryptographic agility can help manage the risk that a particular assumption fails.
+
+I would use the strongest AI I can afford for the investigation. That might be a hosted model for difficult mathematics or a model I can run myself where local control matters. In either case I want the specifications, fixtures, proofs and results in forms I can keep and check. Open-weight AI remains an important goal because it gives us more control over who can do the research and under what conditions. Open verification tools give us a way to begin today.
+
+### 17. What I would migrate first
+
+Start at the places where your organisation makes promises it might need to keep for years. Inventory where keys are negotiated, where certificates terminate, who can sign firmware and how backups are encrypted and restored. Include the libraries and versions, vendor dependencies, key lifetimes and renewal mechanisms. A service can advertise hybrid support while its proxy uses classical key exchange on the next hop. The inventory should let you ask that question at each boundary. [[25]](#ref-25) [[27]](#ref-27)
+
+Prioritise data that must remain confidential long after transmission and systems whose update or certificate roots will be difficult to replace. Then pilot maintained implementations of standard protocol profiles. Check what peers negotiate, which devices fail interoperability tests, and whether larger handshakes or signatures matter on constrained links and hardware. Keep a record of what is still negotiating classical-only parameters, who owns each exception and when it can be removed. [[25]](#ref-25) [[27]](#ref-27)
+
+For a public website, there is already a specific certificate check to make. On 3 December the Chrome team said it intends to stop trusting chains that rely on ECDSA P-256 certificate authority keys from 15 March 2027. It separately encouraged operators to move their own server keys away from ECDSA P-256 and enable hybrid key agreement. A site can negotiate the hybrid group and still serve a chain Chrome plans to reject. Check the key algorithm at each certificate authority in the chain, as well as at the server. [[32]](#ref-32)
+
+Cryptographic agility means being able to make a controlled replacement. In practice I want to be able to issue the new credentials, accept the appropriate formats during rollout, retire the old ones, and prove that the migration reached the production path. Long-lived devices need this capacity before they leave the factory. A firmware signing root that cannot be changed sets the migration timetable for every device that trusts it. [[25]](#ref-25)
+
+## How I would investigate a new cryptographic technology using AI
+
+I would start with a decision I need to make. Suppose a new key encapsulation mechanism promises smaller messages and resistance to a different class of attacks. Which existing mechanism would it replace? What property must survive the replacement? Which part of the claim can someone outside the project check? The answers determine the research task and the budget I give it.
+
+| Component | What it does | What I need to control |
+|---|---|---|
+| Intelligence | Read, explain, investigate and propose. | I can change models. Running the intelligence myself adds control over access, availability and what data it sees. |
+| Research harness | Turn a question into claims, assign tools and track decisions. | I control what the AI can examine, the research budget and the criteria for accepting a result. |
+| Experimental environment | Execute the mathematical and programming work. | I can rerun it on a machine I control using recorded versions, inputs and commands. |
+| Verification | Determine which claims survive the checks. | I keep the expected outputs, theorem statements and checkers under separate control. A reviewer can replay them without the original AI account. |
+
+The evidence has its own independence. A record should contain enough public sources, code, inputs, outputs and assumptions for someone else to check the claim after the original model becomes unavailable. That still leaves a dependency on the tools and premises used in the check. Recording them makes those dependencies visible.
+
+#### From a specification to evidence
+
+| Stage | What I ask the AI to do | What I keep and how I check it |
+|---|---|---|
+| Acquire the sources | Find the original specification, revision history, design papers, reference implementations and published critiques. Trace who designed, maintains, ships and can update the technology. | Keep an inventory of versions, cited clauses, authors, maintainers and dependencies. Read the primary sources and check that each claim applies to the version under investigation. |
+| Reconstruct the mathematics | Explain the construction from first principles. Separate what follows from arithmetic or a reduction from the hardness assumptions. Use Python or a mathematical system to work through small public examples. | Keep a calculation with explicit inputs and a result I can reproduce by hand or in a second tool. Record where a toy example stops representing the real parameters. |
+| Formulate and compare | State the security property, the adversary's capabilities and the trusted components. Explain which earlier weaknesses the proposal addresses. Compare alternatives serving the same purpose, including their assumptions, implementation choices and replacement paths. | Keep a claim list with a threat model and a comparison tied to the same use case. Check it against the specifications, published analysis and evidence from deployments where available. |
+| Design and run the checks | Propose positive, negative, boundary and differential tests. Use published vectors and a separate implementation where possible. Ask which controlled implementation faults the proposed tests would detect. | Keep expected values from an identified source, commands, actual outputs and a mutation report. Fix acceptance criteria before judging a candidate. Reproduce the results in the lab and use a deliberately wrong fixture to check that the verifier rejects it. |
+| Check a proposition | Translate a specific mathematical claim into Lean or another suitable proof tool and propose a proof. | Keep the theorem, its assumptions, the proof and the result of an invalid control. Check that the formal statement means what the prose claims, then run the checker independently. |
+| Diagnose, correct and retest | Explain discrepancies. Consider a faulty fixture, an ambiguous clause, a wrong hypothesis and a defect in the authorised implementation. Propose a small correction. | Save the original failure and the proposed change. Rerun the failing case, the full regression suite and the negative controls with the same independent expectations. |
+| Record and reopen | Summarise what was established, which alternatives were rejected and what remains unresolved. Identify new evidence that would justify reopening a claim. | Keep versioned sources, tests, proofs, observations and decisions. Another investigator can reproduce the check or revisit it when an assumption, dependency or implementation changes. |
+
+For the proposed key encapsulation mechanism, I would begin by comparing its published claims and costs with those of an alternative such as ML-KEM. Reproduce public vectors in two implementations if available, measure public-key and ciphertext sizes, and test the protocol integration in a controlled environment. Record any common library backend so that two interfaces to the same code do not count as separate implementations. If a security argument proposes a reduction, check its direction, parameter range and assumptions. The result might be a supported interoperability claim alongside an unresolved security assumption or migration question. This is how I would extend the method to a new proposal. The lab below demonstrates narrower claims about public parameter provenance, implementation behaviour and arithmetic. [[26]](#ref-26) [[28]](#ref-28)
+
+#### Match the tool to the claim
+
+| What I want to know | Evidence I can ask for | Where it stops |
+|---|---|---|
+| Does the implementation produce the specified result? | Published known-answer vectors, boundary cases and rejection cases. Wycheproof supplies suites for common cryptographic mistakes. [[29]](#ref-29) | A pass covers the exercised inputs and the implementation path used by the test. |
+| Do two implementations behave the same way? | Differential tests with a separate reference and the same inputs. | Agreement is weaker when the implementations share code, and both can misread the same specification. |
+| Does a mathematical conclusion follow from these premises? | A formal statement and a proof that a checker such as Lean can replay. EasyCrypt serves a related purpose for computational security arguments expressed as games. [[23]](#ref-23) [[30]](#ref-30) | The premises and the correspondence between the formal statement and the real claim still need review. A security reduction connects one problem to another and leaves the hardness assumption in place. |
+| Does code implement a specification or meet a timing-related property? | A verified implementation such as a relevant HACL* component, with the exact property and target identified. [[30]](#ref-30) | An application, platform or compiler outside the scope of the proof can introduce new behaviour. |
+| Does the protocol guarantee an authenticated session? | A model that specifies the parties, messages, state and adversary. Tamarin can check protocol properties against such a model. [[30]](#ref-30) | The result inherits the model's idealisations and assumptions about what the primitives provide. |
+
+Testing gives observations on selected inputs. Validation asks whether the tested build, model or fixture represents the system and use we care about. Verification checks a stated property against an independent expectation, specification or proof checker. A proof establishes a proposition under its formal premises. A proof may establish a reduction, a protocol model may account for fallback, and a deployment test may show which fallback actually occurred on my network. Each answers a different question.
+
+#### Where confidence can fail
+
+| Layer | Claim and example failure | Evidence to ask AI to help assemble |
+|---|---|---|
+| Mathematical foundations | The assumed cost survives known algorithms in the chosen computing model. Shor's algorithm changes the cost of factorisation and discrete logarithms in a quantum model. | Independent analysis and explicit resource estimates. Use Lean to check formal deductions. A checked deduction still needs its mathematical assumptions. [[19]](#ref-19) [[23]](#ref-23) |
+| Algorithmic construction | The construction delivers its promised property under a stated adversary model. In SIKE, information made public by the particular construction enabled a much cheaper method. | Extract the security game and check the reduction with a tool such as EasyCrypt. The conclusion depends on the game and premises chosen. [[16]](#ref-16) [[30]](#ref-30) |
+| Parameter selection | The sizes and constants suit the security goal and have an accountable origin. The public choices in Dual_EC_DRBG raised concerns about privileged knowledge. | Reconstruct origins and recalculate cost estimates using public data. A reproducible seed leaves the hardness question open. [[13]](#ref-13) [[18]](#ref-18) |
+| Implementation correctness | This build behaves as specified. An application can drop a context argument while the library works correctly. | Ask for independent vectors, differential checks and mutation controls. A pass establishes what was exercised. [[29]](#ref-29) [[31]](#ref-31) |
+| Protocol composition | The parties establish the intended secret and identity under the negotiated version. Logjam exposed the cost of allowing a legacy path. | Compare the specification with a protocol model in Tamarin and test interoperability. The model depends on the state and adversary it represents. [[12]](#ref-12) [[30]](#ref-30) |
+| Operational deployment | Production uses the policy intended for it, with manageable keys and trust roots. A proxy can terminate a hybrid session and open a classical second hop. | Inventory endpoints and keys. Read negotiated settings from the systems you operate. Configuration review alone cannot establish what those machines actually negotiated. [[25]](#ref-25) [[27]](#ref-27) |
+| Institutional governance | People with authority over the product can be held accountable. Crypto AG's customers relied on a supplier controlled by intelligence agencies. | Inspect ownership, release control, procurement and third-party evidence. An AI can collate records, but restricted arrangements require independent disclosure or documentary evidence. [[10]](#ref-10) |
+
+#### Reproduce one provenance claim
+
+Here is a narrow piece of the October seed result. Given Unix timestamp `871696354`, does the 1,842nd 20-byte candidate from the reported generator match the published P-256 seed? This Python version implements the generator directly, using the reported initialization and taking the high byte of each updated state. Valsorda's Go reconstruction also examines which candidates produce viable curves. The check here stops at the public seed bytes. [[18]](#ref-18)
+
+```python
+def candidate_seed(timestamp, candidate_number):
+    state = (timestamp << 16) | 0x330E
+    result = bytearray()
+    start = (candidate_number - 1) * 20
+    for index in range(start + 20):
+        state = (0x5DEECE66D * state + 0xB) % (1 << 48)
+        if index >= start:
+            result.append(state >> 40)
+    return bytes(result)
+
+
+expected = bytes.fromhex("c49d360886e704936a6678e1139d26b7819f7e90")
+assert candidate_seed(871696354, 1842) == expected
+assert candidate_seed(871696355, 1842) != expected
+assert candidate_seed(871696354, 1841) != expected
+print("P-256 seed matches and both controls differ")
+```
+
+The published candidate matched and both controls differed. Changing the timestamp or choosing the preceding candidate gives a different seed. That is evidence for a specific account of the seed's origin. The generator here reconstructs historical public data. It would be a poor choice for making secret keys, and its success tells us nothing about the difficulty of solving the curve's discrete-log problem. [[18]](#ref-18)
+
+#### Verify a library call against an independent answer
+
+Consider a small application wrapper around HKDF-SHA-256. HKDF derives key material from input keying material. Its `info` input can bind the output to a purpose, so a wrapper needs to pass that value through. A round trip between two copies of the wrapper could succeed even if both copies ignored it. Compare each call with an independently published answer instead. RFC 5869 gives us two useful inputs, one with an explicit context and salt and one with both empty. [[31]](#ref-31)
+
+Run this with Python and the `cryptography` package. The function calls the library using public fixtures. The `drop_info` switch simulates an argument-wiring error in the example. [[31]](#ref-31)
+
+```python
+from cryptography.hazmat.primitives import hashes
+from cryptography.hazmat.primitives.kdf.hkdf import HKDF
+
+
+def derive(salt, info, *, drop_info=False):
+    return HKDF(
+        algorithm=hashes.SHA256(),
+        length=42,
+        salt=salt,
+        info=b"" if drop_info else info,
+    ).derive(bytes([0x0B]) * 22)
+
+
+salt = bytes(range(13))
+info = bytes(range(0xF0, 0xFA))
+expected = bytes.fromhex(
+    "3cb25f25faacd57a90434f64d0362f2a"
+    "2d2d0a90cf1a5a4c5db02d56ecc4c5bf34007208d5b887185865"
+)
+expected_empty = bytes.fromhex(
+    "8da4e775a563c18f715f802a063c5a31"
+    "b8a11f5c5ee1879ec3454e5f3c738d2d9d201395faa4b61a96c8"
+)
+
+assert derive(salt, info, drop_info=True) != expected
+assert derive(salt, info) == expected
+assert derive(b"", b"") == expected_empty
+print("Omitted context detected and both RFC vectors matched")
+```
+
+With Python 3.13 and `cryptography` 50.0.1, the omission failed the first vector and the corrected call matched it. The regression case with empty salt and context also matched. The test answers a question about argument handling and output bytes. Measuring timing leakage or checking that an application chooses the right context would require separate evidence.
+
+#### Give the investigator a laboratory
+
+The [companion Docker lab](/examples/cryptographic-intelligence/crypto-lab.zip) puts the tools for these checks in an environment another investigator can run. Python executes the arithmetic and provenance experiments. The cryptographic library supplies implementations to compare, and the published RFC vectors and separate HMAC reference give the checker expected results. A mathematical library can extend the experiments when a question needs symbolic algebra or exact arithmetic. Mutation tests measure whether the tests notice a deliberate defect, while Lean checks the proposition we actually formalised. The evidence records preserve the inputs, observations and results. [[31]](#ref-31) [[35]](#ref-35) [[36]](#ref-36)
+
+From the extracted directory, the first command builds the image and runs the fixed checks. The second runs the performance comparison.
+
+```sh
+docker compose run --build --rm -T crypto-lab
+docker compose run --rm -T crypto-lab benchmark
+```
+
+The investigator works outside the container and can submit a candidate to the same checker a human would use. The verifier runs with a read-only filesystem, unprivileged permissions and network access restricted to loopback. An AI can propose a better test or a repair. The published fixtures and the acceptance rules remain under the control of the person running the investigation. [[35]](#ref-35)
+
+#### Test whether the tests can fail
+
+I gave the laboratory a wrapper that ignored the caller's context and always requested 42 bytes. One of the three RFC fixtures still passed: Appendix A.3 supplies an empty context and requests precisely 42 bytes. Two calls to the defective wrapper also agreed on the same input even when they disagreed with the published answer. If we use the implementation to calculate the expected result, its mistakes can become part of the test. A deliberately corrupted copy of a published expected value supplies the opposite check. The separate HMAC reference rejected it. [[31]](#ref-31)
+
+The fixed suite exercised 35 valid cases, including lengths on both sides of a hash block boundary and 24 seeded differential cases. Four negative cases covered excessive and negative lengths, a Boolean length and a text context. The strict Python types belong to the wrapper contract. The maximum length comes from the RFC. The known defective wrapper failed, and the corrected wrapper passed the regression run.
+
+I then changed one operation at a time and asked which changes the suite could detect. The fixed tests detected all seven non-equivalent mutations: omitted salt, omitted or reversed context, a fixed length, an extra byte, a mistaken 255-byte ceiling, and accepting a Boolean length. An eighth mutation supplied 32 zero bytes in place of empty salt; RFC 5869 and HMAC key padding make these equivalent here. Counting that survivor as a missed defect would punish the tests for correctly accepting identical behaviour. This is a measurement of a specified defect set, with the case that detected each mutation in the evidence. [[31]](#ref-31)
+
+#### Put the boundary in a theorem
+
+Each SHA-256 expand block contributes 32 bytes. A one-byte counter starting at one allows 255 blocks, and integer division gives `(len + 31) / 32` blocks for a natural-number length. The Python boundary tests cover two values. Lean checks the general arithmetic statement. [[31]](#ref-31) [[36]](#ref-36)
+
+```lean
+import Lean
+
+theorem hkdf_sha256_block_bound (len : Nat) :
+    (len + 31) / 32 ≤ 255 ↔ len ≤ 8160 := by
+  omega
+```
+
+Lean accepted the proposed proof and reported its standard core axioms. It rejected a separate candidate that claimed an output of 8,161 bytes would still fit. The theorem establishes which natural-number lengths fit the counter under those assumptions. Independently sourced bytes and boundary checks address conformance of the actual wrapper.
+
+#### Let the failure direct the next experiment
+
+The faulty wrapper passed the fixture whose values matched its defaults. The longer RFC vector requested 82 bytes and got 42. A reader can see why these two observations suggest different follow-up questions. Did the caller's context reach the library? Did the wrapper use the requested output length? Test the arguments separately before proposing a correction. That is where AI is useful. It can organise competing explanations and propose the smallest test that would distinguish them.
+
+In the recorded investigation, the checker rejected a proposed repair that still fixed the output at 42 bytes. It accepted a candidate that passed both values through and passed the independent regression suite. The accepted candidate's explanation still made incorrect claims. Retain the successful implementation change, record the rejected explanation, and keep the case that exposed the original defect. If a fixture were wrong instead, I would correct it against the published source and rerun the original comparison. An unresolved cause goes into the record as a question for the next investigator.
+
+[Experiment report](/examples/cryptographic-intelligence/report.md) · [Machine-readable evidence](/examples/cryptographic-intelligence/evidence/hkdf-001.json)
+
+#### Compare implementations on the same machine
+
+The lab exercises X25519 and ML-KEM-768 for key establishment and Ed25519 and ML-DSA-65 for signatures. A single X25519 operation is one peer's shared-secret computation. ML-KEM has separate encapsulation and decapsulation operations. Treating one of those calls as the total cost of a TLS handshake would leave out key generation, negotiation, transport and authentication. [[27]](#ref-27) [[28]](#ref-28) [[33]](#ref-33)
+
+The following measurements are medians of seven batches on an Intel Core i9-12900KF in Docker on WSL2, using Python 3.13.18, cryptography 50.0.1 and OpenSSL 4.0.2. The calls use existing keys and the signing experiment uses a 96-byte message. These are measurements of one library setup. [[28]](#ref-28) [[33]](#ref-33)
+
+| Construction | Raw bytes | Median per call |
+|---|---|---|
+| X25519 | 32-byte share | Exchange on one peer 22.42 µs |
+| ML-KEM-768 | 1,184-byte public key, 1,088-byte ciphertext | Encapsulate 17.57 µs, decapsulate 25.09 µs |
+| Ed25519 | 32-byte public key, 64-byte signature | Sign 24.32 µs, verify 72.05 µs |
+| ML-DSA-65 | 1,952-byte public key, 3,309-byte signature | Sign 584.46 µs, verify 110.11 µs |
+
+[Technology comparison and benchmark method](/examples/cryptographic-intelligence/comparison.md)
+
+#### Keep the work when the model changes
+
+I would keep each claim in a versioned record alongside the specification revision, the code and its dependencies, the inputs, the expected and observed outputs, and the conclusion a reviewer actually checked. Preserve why a test failed as well. If the fixture was wrong, fix the fixture and rerun. If available time expired, record the search budget and leave the question open. A different investigator should be able to pick up the question without repeating every attempt.
+
+#### A prompt to start an investigation
+
+> Investigate one claim about this version of a cryptographic technology. Find the relevant public specification, original research and known limitations. Explain the mathematics, threat model, trusted components and assumptions, and compare an alternative that serves the same purpose. State exactly what you propose to establish and what evidence would change your conclusion.
+>
+> Use the companion Docker lab for the existing checks. Where the claim requires a new experiment, propose a bounded Python or mathematical example using public fixtures, a known-answer or differential test, or a formal proposition for an independent checker such as Lean. Establish the expected result separately. Include a positive check and at least one invalid input, corrupted fixture or controlled change that should fail. Set the acceptance criteria before evaluating the candidate.
+>
+> Explain any discrepancy, propose the smallest authorised correction, and rerun the failed case, negative controls and regression checks. Record the sources, assumptions, commands, tool versions, expected and observed outputs, rejected explanations and unresolved questions. Report the strongest claim the evidence supports.
+
+[Reusable research prompt](/examples/cryptographic-intelligence/research-prompt.md) · [Lab architecture and commands](/examples/cryptographic-intelligence/README.md)
+
+## The door to investigation
+
+The history of cryptography is a history of unequal knowledge. Sometimes that inequality was used to protect people. Sometimes it was used to deceive them. Sometimes it arose because nobody had yet discovered a better way of looking at a problem.
+
+The ability to examine a technology can be as important as the technology itself. AI gives a programmer another way to read a difficult paper, reconstruct an argument and put a claim to the test. The next barrier will be whether the programmer can check and retain the result after the provider changes its terms or withdraws a model.
+
+That is where I want openness now. Give me the most capable intelligence I can afford for the research, a laboratory I can operate myself, and evidence another person can check. As independently controlled AI improves, I can bring more of the investigation under my own control without giving up the work already done.
+
+## References
+
+<a id="ref-1"></a>
+**[1]** Mark Twain, autobiographical dictation, 2 December 1906, *Autobiography of Mark Twain*, Volume 2. See the [Center for Mark Twain Studies on the related misattributed quotation](https://marktwainstudies.com/the-apocryphal-twain/it-is-easier-to-con-a-man-than-to-convince-him-he-has-been-conned/).
+
+<a id="ref-2"></a>
+**[2]** National Security Agency, [NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect National Security Systems](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/), 2 December 2026.
+
+<a id="ref-3"></a>
+**[3]** Office of the National Cyber Director, NSA and CISA, [Joint statement on recent advances in cryptographic and cybersecurity capabilities](https://www.whitehouse.gov/wp-content/uploads/2026/12/Encryption-Statement.pdf), 2 December 2026.
+
+<a id="ref-4"></a>
+**[4]** Neal Koblitz and Alfred J. Menezes, [A Riddle Wrapped in an Enigma](https://eprint.iacr.org/2015/1018), IACR ePrint 2015/1018.
+
+<a id="ref-5"></a>
+**[5]** [Article on possible prior NSA knowledge of an ECC weakness](https://an.dywa.ng/ecc.html), 4 December 2026, and the associated [Hacker News discussion](https://news.ycombinator.com/item?id=50762585). Speculative sources, not evidence of a confirmed break.
+
+<a id="ref-6"></a>
+**[6]** Anthropic, [Discovering cryptographic weaknesses with Claude](https://www.anthropic.com/research/discovering-cryptographic-weaknesses), 28 July 2026.
+
+<a id="ref-7"></a>
+**[7]** Matthew Green, [Some thoughts about Anthropic's new cryptanalysis results](https://blog.cryptographyengineering.com/2026/07/29/some-notes-about-anthropics-new-results/), 29 July 2026.
+
+<a id="ref-8"></a>
+**[8]** Federal Communications Commission, [FCC 20-26, Notice of Apparent Liability for Forfeiture and Admonishment](https://docs.fcc.gov/public/attachments/FCC-20-26A1_Rcd.pdf), 2020, discussion of carrier-generated location information.
+
+<a id="ref-9"></a>
+**[9]** US National Archives, [Alan Turing, Enigma, and the Breaking of German Machine Ciphers in World War II](https://www.archives.gov/files/publications/prologue/1997/fall/turing.pdf), *Prologue*, autumn 1997. See also the Science Museum Group Journal, [Zygalski sheets: Polish codebreaking and the role of reconstruction](https://journal.sciencemuseum.ac.uk/article/zygalski-sheets-polish-codebreaking-and-the-role-of-reconstruction-in-the-top-secret-exhibition-at-the-science-museum/).
+
+<a id="ref-10"></a>
+**[10]** [RUBICON and revelation: the curious robustness of the ‘secret’ CIA-BND operation with Crypto AG](https://doi.org/10.1080/02684527.2020.1774853), *Intelligence and National Security* 35(5), 2020. See also the [Washington Post investigation into Crypto AG](https://www.washingtonpost.com/graphics/2020/world/national-security/cia-crypto-encryption-machines-espionage/), 2020.
+
+<a id="ref-11"></a>
+**[11]** GCHQ, [James Ellis](https://www.gchq.gov.uk/person/james-ellis); NSA, [Clifford Cocks, James Ellis, and Malcolm Williamson](https://www.nsa.gov/History/Cryptologic-History/Historical-Figures/Historical-Figures-View/Article/3006218/clifford-cocks-james-ellis-and-malcolm-williamson/).
+
+<a id="ref-12"></a>
+**[12]** David Adrian et al., [Imperfect Forward Secrecy: How Diffie-Hellman Fails in Practice](https://doi.org/10.1145/2810103.2813707), ACM CCS, 2015.
+
+<a id="ref-13"></a>
+**[13]** NIST, [NIST Removes Cryptography Algorithm from Random Number Generator Recommendations](https://www.nist.gov/news-events/news/2014/04/nist-removes-cryptography-algorithm-random-number-generator-recommendations), April 2014.
+
+<a id="ref-14"></a>
+**[14]** IETF, [Reflections on Ten Years Past the Snowden Revelations](https://www.rfc-editor.org/info/rfc9446/), RFC 9446, July 2023. Informational essays.
+
+<a id="ref-15"></a>
+**[15]** Christof Beierle et al., [Cryptanalysis of the GPRS Encryption Algorithms GEA-1 and GEA-2](https://eprint.iacr.org/2021/819), EUROCRYPT 2021; [Constructing and Deconstructing Intentional Weaknesses in Symmetric Ciphers](https://eprint.iacr.org/2021/829), 2021.
+
+<a id="ref-16"></a>
+**[16]** Wouter Castryck and Thomas Decru, [An efficient key recovery attack on SIDH](https://eprint.iacr.org/2022/975), 2022.
+
+<a id="ref-17"></a>
+**[17]** Midnight Blue, [TETRA:BURST](https://www.midnightblue.nl/tetraburst), 2023; TCCA, [Research Disclosures](https://tcca.info/tetra/tetra-documentation/research_disclosures/), including its explanation of TEA1's reduced effective key length.
+
+<a id="ref-18"></a>
+**[18]** Anthropic, [Claude reveals ECDSA curve origins](https://www.anthropic.com/research/ecdsa-curve-origins), and Filippo Valsorda, [The NIST Elliptic Curves Seeds Bounty Has Been Claimed](https://words.filippo.io/seeds-solved/), October 2026. See also Valsorda's [Go reconstruction](https://github.com/FiloSottile/mostly-harmless/blob/main/seeds/seeds.go) and Daniel J. Bernstein et al., [BADA55](https://safecurves.cr.yp.to/bada55.html).
+
+<a id="ref-19"></a>
+**[19]** Peter W. Shor, [Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer](https://doi.org/10.1137/S0097539795293172), *SIAM Journal on Computing* 26(5), 1997.
+
+<a id="ref-20"></a>
+**[20]** NIST, [Post-Quantum Cryptography Standardization](https://csrc.nist.gov/Projects/Post-Quantum-Cryptography); [Migration to Post-Quantum Cryptography](https://pages.nist.gov/nccoe-migration-post-quantum-cryptography/).
+
+<a id="ref-21"></a>
+**[21]** Open Quantum Safe, [liboqs: C library for prototyping and experimenting with quantum-resistant cryptography](https://github.com/open-quantum-safe/liboqs).
+
+<a id="ref-22"></a>
+**[22]** OpenAI and Anthropic, [Joint statement on recent advances in cryptography](https://openai.com/index/joint-statement-recent-advances-cryptography/), 5 December 2026.
+
+<a id="ref-23"></a>
+**[23]** Anthropic, [Four papers on lattices and their Lean formalisation](https://github.com/anthropics/formal-math/pull/66), 30 November 2026. See also the [Cryptography Incident Review Group's initial assessment](https://cirg.org/statements/1/) and the [UK National Cyber Security Centre's assessment](https://www.ncsc.gov.uk/sites/default/files/2026-12/NCSC-statement-on-recent-post-quantum-cryptography-research.pdf).
+
+<a id="ref-24"></a>
+**[24]** The National Museum of Computing, [From encrypt to decrypt: the full Lorenz story](https://www.tnmoc.org/news-releases/2016/4/7from-encrypt-to-decrypt-the-full-lorenz-story), 2016.
+
+<a id="ref-25"></a>
+**[25]** NIST, [Transition to Post-Quantum Cryptography Standards, IR 8547](https://csrc.nist.gov/news/2026/transition-to-pqc-standards-nist-ir-8547), October 2026, and [Considerations for Achieving Cryptographic Agility](https://csrc.nist.gov/pubs/cswp/39/considerations-for-achieving-cryptographic-agility/final). See also the [UK NCSC's migration timelines](https://www.ncsc.gov.uk/guidance/pqc-migration-timelines).
+
+<a id="ref-26"></a>
+**[26]** IETF, [Post-Quantum Cryptography for Engineers, RFC 9958](https://www.rfc-editor.org/rfc/rfc9958.html), June 2026. See also NIST, [Recommendation for Key Management, SP 800-57 Part 1 Rev. 5](https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final).
+
+<a id="ref-27"></a>
+**[27]** IETF, [Hybrid Key Exchange in TLS 1.3, RFC 9954](https://www.rfc-editor.org/info/rfc9954/) and [Post-Quantum Traditional Hybrid Key Agreement Mechanisms for TLS 1.3, RFC 10024](https://www.rfc-editor.org/info/rfc10024/).
+
+<a id="ref-28"></a>
+**[28]** NIST, [FIPS 203 (ML-KEM)](https://csrc.nist.gov/pubs/fips/203/final), [FIPS 204 (ML-DSA)](https://csrc.nist.gov/pubs/fips/204/final) and [FIPS 205 (SLH-DSA)](https://csrc.nist.gov/pubs/fips/205/final), August 2024. See also [NIST's selection of HQC](https://www.nist.gov/news-events/news/2025/03/nist-selects-hqc-fifth-algorithm-post-quantum-encryption), March 2025.
+
+<a id="ref-29"></a>
+**[29]** Community Cryptography Specification Project, [Project Wycheproof](https://github.com/C2SP/wycheproof).
+
+<a id="ref-30"></a>
+**[30]** [EasyCrypt](https://www.easycrypt.info/), [HACL* and EverCrypt documentation](https://hacl-star.github.io/) and [the Tamarin prover](https://tamarin-prover.com/).
+
+<a id="ref-31"></a>
+**[31]** Hugo Krawczyk and Pasi Eronen, [HMAC-based Extract-and-Expand Key Derivation Function, RFC 5869](https://www.rfc-editor.org/rfc/rfc5869.html#appendix-A), Appendix A. See also the [Python cryptography 50.0.1 HKDF API](https://cryptography.io/en/50.0.1/hazmat/primitives/key-derivation-functions/#hkdf).
+
+<a id="ref-32"></a>
+**[32]** Chrome Security Team, [Keeping HTTPS Connections Safe in Chrome](https://blog.google/security/keeping-https-connections-safe-in-chrome/), 3 December 2026.
+
+<a id="ref-33"></a>
+**[33]** IRTF, [Elliptic Curves for Security, RFC 7748](https://www.rfc-editor.org/rfc/rfc7748.html) and [Edwards-Curve Digital Signature Algorithm, RFC 8032](https://www.rfc-editor.org/rfc/rfc8032.html).
+
+<a id="ref-34"></a>
+**[34]** NIST, [Secure Hash Standard, FIPS 180-4](https://csrc.nist.gov/pubs/fips/180-4/upd1/final).
+
+<a id="ref-35"></a>
+**[35]** Docker, [Docker Compose service reference](https://docs.docker.com/reference/compose-file/services/).
+
+<a id="ref-36"></a>
+**[36]** [Lean documentation](https://lean-lang.org/learn/) and [Lean 4.35.0 release](https://github.com/leanprover/lean4/releases/tag/v4.35.0).

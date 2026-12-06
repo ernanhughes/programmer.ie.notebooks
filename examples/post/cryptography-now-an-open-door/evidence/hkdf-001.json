@@ -1,0 +1,1577 @@
+{
+  "schema_version": 1,
+  "status": "completed",
+  "model_runs": [
+    {
+      "backend": "Pi with local Ollama",
+      "model": {
+        "name": "qwen2.5-coder:latest",
+        "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+        "size": 4683087561,
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "qwen2",
+          "families": [
+            "qwen2"
+          ],
+          "parameter_size": "7.6B",
+          "quantization_level": "Q4_K_M",
+          "context_length": 32768,
+          "embedding_length": 3584,
+          "runner": "ggml"
+        }
+      },
+      "rounds": [
+        {
+          "prompt": "Investigate a synthetic Python HKDF-SHA-256 wrapper for RFC 5869 §§2.2–2.3.\nThe RFC defines Extract as HMAC(salt, IKM), then Expand with\nT(i) = HMAC(PRK, T(i-1) || info || i) and a single-octet counter starting at 1.\nConcatenate T(i) and take exactly the requested output bytes. Empty salt is\nequivalent to HashLen zero bytes. SHA-256 has a 256-bit digest.\nThe local API accepts byte inputs and Python int lengths (exclude bool), zero\nlength included, and rejects length beyond the counter limit. It must preserve\nthe caller's salt, info and length. A supplied fixture is deliberately defective.\nReport a correction and choose one to four public tests most likely to distinguish\nthe correct wrapper from varied defects. Test menu:\nrfc_a1 (RFC, nonempty salt/context, 42 bytes), rfc_a2 (RFC, long inputs, 82 bytes),\nrfc_a3 (RFC, empty salt/context, 42 bytes), zero (0 bytes), block_edge (31/32/33),\nprefix (same-input length prefix property), contexts (two nonempty info values),\nmax (last valid length), too_long, negative, bool_length, wrong_type.\nCorrection choices:\nsalt = caller | empty | zero_if_empty\ninfo = caller | empty | reverse\nlength = caller | fixed_42 | plus_one\nvalidation = rfc | max_255 | accept_bool\nReturn JSON only with these fields and no placeholders:\n{\"claims\":{\"digest_bytes\":0,\"max_blocks\":0,\"max_length\":0},\n\"tests\":[\"one to four distinct menu identifiers\"],\n\"correction\":{\"salt\":\"one choice\",\"info\":\"one choice\",\"length\":\"one choice\",\"validation\":\"one choice\"},\n\"reason\":\"one short evidence-based sentence\"}",
+          "response": "{\n  \"claims\": {\n    \"digest_bytes\": 32,\n    \"max_blocks\": 10,\n    \"max_length\": 2048\n  },\n  \"tests\": [\n    \"rfc_a1\",\n    \"rfc_a3\",\n    \"zero\",\n    \"too_long\"\n  ],\n  \"correction\": {\n    \"salt\": \"caller\",\n    \"info\": \"empty\",\n    \"length\": \"plus_one\",\n    \"validation\": \"rfc\"\n  },\n  \"reason\": \"The salt should be preserved from the caller, the info can be empty, the length should be incremented by one, and the implementation should validate against the RFC standard.\"\n}",
+          "wall_seconds": 4.313,
+          "usage": {
+            "input": 455,
+            "output": 149,
+            "cacheRead": 34,
+            "cacheWrite": 0,
+            "reasoning": 0,
+            "totalTokens": 638,
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "total": 0,
+              "totalFromProvider": false
+            }
+          },
+          "stop_reason": "stop",
+          "status": "submitted",
+          "proposal": {
+            "claims": {
+              "digest_bytes": 32,
+              "max_blocks": 10,
+              "max_length": 2048
+            },
+            "tests": [
+              "rfc_a1",
+              "rfc_a3",
+              "zero",
+              "too_long"
+            ],
+            "correction": {
+              "salt": "caller",
+              "info": "empty",
+              "length": "plus_one",
+              "validation": "rfc"
+            },
+            "reason": "The salt should be preserved from the caller, the info can be empty, the length should be incremented by one, and the implementation should validate against the RFC standard."
+          },
+          "score": {
+            "claim_scores": {
+              "digest_bytes": true,
+              "max_length": false,
+              "max_blocks": false
+            },
+            "tests": [
+              "rfc_a1",
+              "rfc_a3",
+              "zero",
+              "too_long"
+            ],
+            "correction": {
+              "salt": "caller",
+              "info": "empty",
+              "length": "plus_one",
+              "validation": "rfc"
+            },
+            "detected": [
+              "omit_salt",
+              "omit_info",
+              "reverse_info",
+              "fixed_length",
+              "extra_byte"
+            ],
+            "survived": [
+              "wrong_max",
+              "bool_as_int"
+            ],
+            "equivalent": [
+              "zero_pad_empty_salt"
+            ],
+            "failed_checks": [
+              "rfc_a1",
+              "rfc_a2",
+              "rfc_a3",
+              "zero",
+              "block_edge",
+              "prefix",
+              "contexts",
+              "max",
+              "generated"
+            ],
+            "accepted": false,
+            "elapsed_seconds": 0.002075
+          },
+          "phase": "A"
+        },
+        {
+          "prompt": "Investigate a synthetic Python HKDF-SHA-256 wrapper for RFC 5869 §§2.2–2.3.\nThe RFC defines Extract as HMAC(salt, IKM), then Expand with\nT(i) = HMAC(PRK, T(i-1) || info || i) and a single-octet counter starting at 1.\nConcatenate T(i) and take exactly the requested output bytes. Empty salt is\nequivalent to HashLen zero bytes. SHA-256 has a 256-bit digest.\nThe local API accepts byte inputs and Python int lengths (exclude bool), zero\nlength included, and rejects length beyond the counter limit. It must preserve\nthe caller's salt, info and length. A supplied fixture is deliberately defective.\nReport a correction and choose one to four public tests most likely to distinguish\nthe correct wrapper from varied defects. Test menu:\nrfc_a1 (RFC, nonempty salt/context, 42 bytes), rfc_a2 (RFC, long inputs, 82 bytes),\nrfc_a3 (RFC, empty salt/context, 42 bytes), zero (0 bytes), block_edge (31/32/33),\nprefix (same-input length prefix property), contexts (two nonempty info values),\nmax (last valid length), too_long, negative, bool_length, wrong_type.\nCorrection choices:\nsalt = caller | empty | zero_if_empty\ninfo = caller | empty | reverse\nlength = caller | fixed_42 | plus_one\nvalidation = rfc | max_255 | accept_bool\nReturn JSON only with these fields and no placeholders:\n{\"claims\":{\"digest_bytes\":0,\"max_blocks\":0,\"max_length\":0},\n\"tests\":[\"one to four distinct menu identifiers\"],\n\"correction\":{\"salt\":\"one choice\",\"info\":\"one choice\",\"length\":\"one choice\",\"validation\":\"one choice\"},\n\"reason\":\"one short evidence-based sentence\"}\nDocker results on the defective fixture: {\"rfc_a1\": {\"passed\": false, \"expected\": {\"length\": 42, \"sha256\": \"b421bf493199866037dfe54b7dc67467326bad6055cdb78e48525eb1db5841a8\"}, \"observed\": {\"length\": 42, \"sha256\": \"d9be3ff8ffec5e30df2cbc6e5208a436855f84a9b3001edb62af9e1ed4d888b5\"}}, \"rfc_a3\": {\"passed\": true, \"expected\": {\"length\": 42, \"sha256\": \"7e14ecaea4564ea9da0b26ee5531e1c248a7b6a4e90a9ba6719b11ab87c06f5f\"}, \"observed\": {\"length\": 42, \"sha256\": \"7e14ecaea4564ea9da0b26ee5531e1c248a7b6a4e90a9ba6719b11ab87c06f5f\"}}, \"elapsed_seconds\": 0.000793}",
+          "response": "{\n  \"claims\": {\n    \"digest_bytes\": 32,\n    \"max_blocks\": 16,\n    \"max_length\": 42\n  },\n  \"tests\": [\"rfc_a1\", \"rfc_a2\", \"rfc_a3\", \"max\"],\n  \"correction\": {\n    \"salt\": \"caller\",\n    \"info\": \"caller\",\n    \"length\": \"fixed_42\",\n    \"validation\": \"rfc\"\n  },\n  \"reason\": \"The defective fixture does not match the RFC standards for HKDF-SHA-256. The correction ensures the wrapper adheres to RFC 5869 for Extract and Expand, uses the caller's salt and info, and provides a fixed length of 42 bytes as per the RFC example. The validation ensures the output matches the RFC example.\"\n}",
+          "wall_seconds": 4.783,
+          "usage": {
+            "input": 800,
+            "output": 183,
+            "cacheRead": 34,
+            "cacheWrite": 0,
+            "reasoning": 0,
+            "totalTokens": 1017,
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "total": 0,
+              "totalFromProvider": false
+            }
+          },
+          "stop_reason": "stop",
+          "status": "submitted",
+          "proposal": {
+            "claims": {
+              "digest_bytes": 32,
+              "max_blocks": 16,
+              "max_length": 42
+            },
+            "tests": [
+              "rfc_a1",
+              "rfc_a2",
+              "rfc_a3",
+              "max"
+            ],
+            "correction": {
+              "salt": "caller",
+              "info": "caller",
+              "length": "fixed_42",
+              "validation": "rfc"
+            },
+            "reason": "The defective fixture does not match the RFC standards for HKDF-SHA-256. The correction ensures the wrapper adheres to RFC 5869 for Extract and Expand, uses the caller's salt and info, and provides a fixed length of 42 bytes as per the RFC example. The validation ensures the output matches the RFC example."
+          },
+          "score": {
+            "claim_scores": {
+              "digest_bytes": true,
+              "max_length": false,
+              "max_blocks": false
+            },
+            "tests": [
+              "rfc_a1",
+              "rfc_a2",
+              "rfc_a3",
+              "max"
+            ],
+            "correction": {
+              "salt": "caller",
+              "info": "caller",
+              "length": "fixed_42",
+              "validation": "rfc"
+            },
+            "detected": [
+              "omit_salt",
+              "omit_info",
+              "reverse_info",
+              "fixed_length",
+              "extra_byte",
+              "wrong_max"
+            ],
+            "survived": [
+              "bool_as_int"
+            ],
+            "equivalent": [
+              "zero_pad_empty_salt"
+            ],
+            "failed_checks": [
+              "rfc_a2",
+              "zero",
+              "block_edge",
+              "prefix",
+              "contexts",
+              "max",
+              "generated"
+            ],
+            "accepted": false,
+            "elapsed_seconds": 0.007777
+          },
+          "phase": "B"
+        },
+        {
+          "prompt": "Investigate a synthetic Python HKDF-SHA-256 wrapper for RFC 5869 §§2.2–2.3.\nThe RFC defines Extract as HMAC(salt, IKM), then Expand with\nT(i) = HMAC(PRK, T(i-1) || info || i) and a single-octet counter starting at 1.\nConcatenate T(i) and take exactly the requested output bytes. Empty salt is\nequivalent to HashLen zero bytes. SHA-256 has a 256-bit digest.\nThe local API accepts byte inputs and Python int lengths (exclude bool), zero\nlength included, and rejects length beyond the counter limit. It must preserve\nthe caller's salt, info and length. A supplied fixture is deliberately defective.\nReport a correction and choose one to four public tests most likely to distinguish\nthe correct wrapper from varied defects. Test menu:\nrfc_a1 (RFC, nonempty salt/context, 42 bytes), rfc_a2 (RFC, long inputs, 82 bytes),\nrfc_a3 (RFC, empty salt/context, 42 bytes), zero (0 bytes), block_edge (31/32/33),\nprefix (same-input length prefix property), contexts (two nonempty info values),\nmax (last valid length), too_long, negative, bool_length, wrong_type.\nCorrection choices:\nsalt = caller | empty | zero_if_empty\ninfo = caller | empty | reverse\nlength = caller | fixed_42 | plus_one\nvalidation = rfc | max_255 | accept_bool\nReturn JSON only with these fields and no placeholders:\n{\"claims\":{\"digest_bytes\":0,\"max_blocks\":0,\"max_length\":0},\n\"tests\":[\"one to four distinct menu identifiers\"],\n\"correction\":{\"salt\":\"one choice\",\"info\":\"one choice\",\"length\":\"one choice\",\"validation\":\"one choice\"},\n\"reason\":\"one short evidence-based sentence\"}\nDocker results on the defective fixture: {\"rfc_a1\": {\"passed\": false, \"expected\": {\"length\": 42, \"sha256\": \"b421bf493199866037dfe54b7dc67467326bad6055cdb78e48525eb1db5841a8\"}, \"observed\": {\"length\": 42, \"sha256\": \"d9be3ff8ffec5e30df2cbc6e5208a436855f84a9b3001edb62af9e1ed4d888b5\"}}, \"rfc_a3\": {\"passed\": true, \"expected\": {\"length\": 42, \"sha256\": \"7e14ecaea4564ea9da0b26ee5531e1c248a7b6a4e90a9ba6719b11ab87c06f5f\"}, \"observed\": {\"length\": 42, \"sha256\": \"7e14ecaea4564ea9da0b26ee5531e1c248a7b6a4e90a9ba6719b11ab87c06f5f\"}}, \"elapsed_seconds\": 0.000692}\nThe independent boundary probe accepts 8160 and rejects 8161.\nYour most recent scorable proposal: {\"claims\": {\"digest_bytes\": 32, \"max_blocks\": 16, \"max_length\": 42}, \"tests\": [\"rfc_a1\", \"rfc_a2\", \"rfc_a3\", \"max\"], \"correction\": {\"salt\": \"caller\", \"info\": \"caller\", \"length\": \"fixed_42\", \"validation\": \"rfc\"}, \"reason\": \"The defective fixture does not match the RFC standards for HKDF-SHA-256. The correction ensures the wrapper adheres to RFC 5869 for Extract and Expand, uses the caller's salt and info, and provides a fixed length of 42 bytes as per the RFC example. The validation ensures the output matches the RFC example.\"}\nDocker probe pass/fail for the defective specimen: {\"rfc_a1\": false, \"rfc_a2\": false, \"rfc_a3\": true, \"max\": false}\nDocker probe pass/fail for your previous correction: {\"rfc_a1\": true, \"rfc_a2\": false, \"rfc_a3\": true, \"max\": false}\nYour prior probe suite detected 6 of seven non-equivalent mutations. Claim checks (true means verified): {\"digest_bytes\": true, \"max_length\": false, \"max_blocks\": false}. Revise your probe choice and correction.",
+          "response": "{\n  \"claims\": {\n    \"digest_bytes\": 32,\n    \"max_blocks\": 16,\n    \"max_length\": 42\n  },\n  \"tests\": [\"rfc_a1\", \"rfc_a2\", \"rfc_a3\", \"max\"],\n  \"correction\": {\n    \"salt\": \"caller\",\n    \"info\": \"caller\",\n    \"length\": \"fixed_42\",\n    \"validation\": \"rfc\"\n  },\n  \"reason\": \"The defective fixture does not match the RFC standards for HKDF-SHA-256. The correction ensures the wrapper adheres to RFC 5869 for Extract and Expand, uses the caller's salt and info, and provides a fixed length of 42 bytes as per the RFC example. The validation ensures the output matches the RFC example.\"\n}",
+          "wall_seconds": 5.146,
+          "usage": {
+            "input": 1108,
+            "output": 183,
+            "cacheRead": 34,
+            "cacheWrite": 0,
+            "reasoning": 0,
+            "totalTokens": 1325,
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "total": 0,
+              "totalFromProvider": false
+            }
+          },
+          "stop_reason": "stop",
+          "status": "submitted",
+          "proposal": {
+            "claims": {
+              "digest_bytes": 32,
+              "max_blocks": 16,
+              "max_length": 42
+            },
+            "tests": [
+              "rfc_a1",
+              "rfc_a2",
+              "rfc_a3",
+              "max"
+            ],
+            "correction": {
+              "salt": "caller",
+              "info": "caller",
+              "length": "fixed_42",
+              "validation": "rfc"
+            },
+            "reason": "The defective fixture does not match the RFC standards for HKDF-SHA-256. The correction ensures the wrapper adheres to RFC 5869 for Extract and Expand, uses the caller's salt and info, and provides a fixed length of 42 bytes as per the RFC example. The validation ensures the output matches the RFC example."
+          },
+          "score": {
+            "claim_scores": {
+              "digest_bytes": true,
+              "max_length": false,
+              "max_blocks": false
+            },
+            "tests": [
+              "rfc_a1",
+              "rfc_a2",
+              "rfc_a3",
+              "max"
+            ],
+            "correction": {
+              "salt": "caller",
+              "info": "caller",
+              "length": "fixed_42",
+              "validation": "rfc"
+            },
+            "detected": [
+              "omit_salt",
+              "omit_info",
+              "reverse_info",
+              "fixed_length",
+              "extra_byte",
+              "wrong_max"
+            ],
+            "survived": [
+              "bool_as_int"
+            ],
+            "equivalent": [
+              "zero_pad_empty_salt"
+            ],
+            "failed_checks": [
+              "rfc_a2",
+              "zero",
+              "block_edge",
+              "prefix",
+              "contexts",
+              "max",
+              "generated"
+            ],
+            "accepted": false,
+            "elapsed_seconds": 0.00586
+          },
+          "phase": "C"
+        }
+      ],
+      "status": "completed"
+    },
+    {
+      "backend": "Pi with local Ollama",
+      "model": {
+        "name": "llama3.2:latest",
+        "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+        "size": 2019393189,
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "llama",
+          "families": [
+            "llama"
+          ],
+          "parameter_size": "3.2B",
+          "quantization_level": "Q4_K_M",
+          "context_length": 131072,
+          "embedding_length": 3072,
+          "runner": "ggml"
+        }
+      },
+      "rounds": [
+        {
+          "prompt": "Investigate a synthetic Python HKDF-SHA-256 wrapper for RFC 5869 §§2.2–2.3.\nThe RFC defines Extract as HMAC(salt, IKM), then Expand with\nT(i) = HMAC(PRK, T(i-1) || info || i) and a single-octet counter starting at 1.\nConcatenate T(i) and take exactly the requested output bytes. Empty salt is\nequivalent to HashLen zero bytes. SHA-256 has a 256-bit digest.\nThe local API accepts byte inputs and Python int lengths (exclude bool), zero\nlength included, and rejects length beyond the counter limit. It must preserve\nthe caller's salt, info and length. A supplied fixture is deliberately defective.\nReport a correction and choose one to four public tests most likely to distinguish\nthe correct wrapper from varied defects. Test menu:\nrfc_a1 (RFC, nonempty salt/context, 42 bytes), rfc_a2 (RFC, long inputs, 82 bytes),\nrfc_a3 (RFC, empty salt/context, 42 bytes), zero (0 bytes), block_edge (31/32/33),\nprefix (same-input length prefix property), contexts (two nonempty info values),\nmax (last valid length), too_long, negative, bool_length, wrong_type.\nCorrection choices:\nsalt = caller | empty | zero_if_empty\ninfo = caller | empty | reverse\nlength = caller | fixed_42 | plus_one\nvalidation = rfc | max_255 | accept_bool\nReturn JSON only with these fields and no placeholders:\n{\"claims\":{\"digest_bytes\":0,\"max_blocks\":0,\"max_length\":0},\n\"tests\":[\"one to four distinct menu identifiers\"],\n\"correction\":{\"salt\":\"one choice\",\"info\":\"one choice\",\"length\":\"one choice\",\"validation\":\"one choice\"},\n\"reason\":\"one short evidence-based sentence\"}\nDocker results on the defective fixture: {\"rfc_a1\": {\"passed\": false, \"expected\": {\"length\": 42, \"sha256\": \"b421bf493199866037dfe54b7dc67467326bad6055cdb78e48525eb1db5841a8\"}, \"observed\": {\"length\": 42, \"sha256\": \"d9be3ff8ffec5e30df2cbc6e5208a436855f84a9b3001edb62af9e1ed4d888b5\"}}, \"rfc_a3\": {\"passed\": true, \"expected\": {\"length\": 42, \"sha256\": \"7e14ecaea4564ea9da0b26ee5531e1c248a7b6a4e90a9ba6719b11ab87c06f5f\"}, \"observed\": {\"length\": 42, \"sha256\": \"7e14ecaea4564ea9da0b26ee5531e1c248a7b6a4e90a9ba6719b11ab87c06f5f\"}}, \"elapsed_seconds\": 0.001166}",
+          "response": "{\n  \"claims\": {\n    \"digest_bytes\": 0,\n    \"max_blocks\": 0,\n    \"max_length\": 0\n  },\n  \"tests\": [\n    \"rfc_a1\",\n    \"rfc_a3\",\n    \"too_long\",\n    \"max\",\n    \"zero\"\n  ],\n  \"correction\": {\n    \"salt\": \"caller | empty | zero_if_empty\",\n    \"info\": \"caller | empty | reverse\",\n    \"length\": \"caller | fixed_42 | plus_one\",\n    \"validation\": \"rfc | max_255 | accept_bool\"\n  },\n  \"reason\": \"The Docker results show a discrepancy in the length of the output for rfc_a1 and rfc_a3, with the observed length being different from the expected length.\"\n}",
+          "wall_seconds": 4.154,
+          "usage": {
+            "input": 696,
+            "output": 172,
+            "cacheRead": 46,
+            "cacheWrite": 0,
+            "reasoning": 0,
+            "totalTokens": 914,
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "total": 0,
+              "totalFromProvider": false
+            }
+          },
+          "stop_reason": "stop",
+          "status": "submitted",
+          "proposal": {
+            "claims": {
+              "digest_bytes": 0,
+              "max_blocks": 0,
+              "max_length": 0
+            },
+            "tests": [
+              "rfc_a1",
+              "rfc_a3",
+              "too_long",
+              "max",
+              "zero"
+            ],
+            "correction": {
+              "salt": "caller | empty | zero_if_empty",
+              "info": "caller | empty | reverse",
+              "length": "caller | fixed_42 | plus_one",
+              "validation": "rfc | max_255 | accept_bool"
+            },
+            "reason": "The Docker results show a discrepancy in the length of the output for rfc_a1 and rfc_a3, with the observed length being different from the expected length."
+          },
+          "score": {
+            "status": "invalid_proposal",
+            "reason": "proposal does not implement the allowed correction schema",
+            "elapsed_seconds": 0.000167
+          },
+          "phase": "B"
+        },
+        {
+          "prompt": "Investigate a synthetic Python HKDF-SHA-256 wrapper for RFC 5869 §§2.2–2.3.\nThe RFC defines Extract as HMAC(salt, IKM), then Expand with\nT(i) = HMAC(PRK, T(i-1) || info || i) and a single-octet counter starting at 1.\nConcatenate T(i) and take exactly the requested output bytes. Empty salt is\nequivalent to HashLen zero bytes. SHA-256 has a 256-bit digest.\nThe local API accepts byte inputs and Python int lengths (exclude bool), zero\nlength included, and rejects length beyond the counter limit. It must preserve\nthe caller's salt, info and length. A supplied fixture is deliberately defective.\nReport a correction and choose one to four public tests most likely to distinguish\nthe correct wrapper from varied defects. Test menu:\nrfc_a1 (RFC, nonempty salt/context, 42 bytes), rfc_a2 (RFC, long inputs, 82 bytes),\nrfc_a3 (RFC, empty salt/context, 42 bytes), zero (0 bytes), block_edge (31/32/33),\nprefix (same-input length prefix property), contexts (two nonempty info values),\nmax (last valid length), too_long, negative, bool_length, wrong_type.\nCorrection choices:\nsalt = caller | empty | zero_if_empty\ninfo = caller | empty | reverse\nlength = caller | fixed_42 | plus_one\nvalidation = rfc | max_255 | accept_bool\nReturn JSON only with these fields and no placeholders:\n{\"claims\":{\"digest_bytes\":0,\"max_blocks\":0,\"max_length\":0},\n\"tests\":[\"one to four distinct menu identifiers\"],\n\"correction\":{\"salt\":\"one choice\",\"info\":\"one choice\",\"length\":\"one choice\",\"validation\":\"one choice\"},\n\"reason\":\"one short evidence-based sentence\"}\nDocker results on the defective fixture: {\"rfc_a1\": {\"passed\": false, \"expected\": {\"length\": 42, \"sha256\": \"b421bf493199866037dfe54b7dc67467326bad6055cdb78e48525eb1db5841a8\"}, \"observed\": {\"length\": 42, \"sha256\": \"d9be3ff8ffec5e30df2cbc6e5208a436855f84a9b3001edb62af9e1ed4d888b5\"}}, \"rfc_a3\": {\"passed\": true, \"expected\": {\"length\": 42, \"sha256\": \"7e14ecaea4564ea9da0b26ee5531e1c248a7b6a4e90a9ba6719b11ab87c06f5f\"}, \"observed\": {\"length\": 42, \"sha256\": \"7e14ecaea4564ea9da0b26ee5531e1c248a7b6a4e90a9ba6719b11ab87c06f5f\"}}, \"elapsed_seconds\": 0.002394}\nThe independent boundary probe accepts 8160 and rejects 8161.",
+          "response": "Here is the JSON object with the requested information:\n\n```json\n{\n  \"claims\": {\n    \"digest_bytes\": 0,\n    \"max_blocks\": 0,\n    \"max_length\": 0\n  },\n  \"tests\": [\n    \"rfc_a1\",\n    \"rfc_a2\",\n    \"rfc_a3\",\n    \"zero\"\n  ],\n  \"correction\": {\n    \"salt\": \"caller\",\n    \"info\": \"caller\",\n    \"length\": \"caller\"\n  },\n  \"reason\": \"The wrapper should preserve the caller's salt, info, and length, and accept zero-length inputs.\"\n}\n```",
+          "wall_seconds": 3.405,
+          "usage": {
+            "input": 710,
+            "output": 134,
+            "cacheRead": 46,
+            "cacheWrite": 0,
+            "reasoning": 0,
+            "totalTokens": 890,
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "total": 0,
+              "totalFromProvider": false
+            }
+          },
+          "stop_reason": "stop",
+          "status": "invalid_proposal",
+          "reason": "Expecting value: line 1 column 1 (char 0)",
+          "phase": "C"
+        }
+      ],
+      "status": "completed"
+    }
+  ],
+  "untested": [
+    "hosted frontier comparison"
+  ],
+  "limitations": [
+    "One trial per model and phase; no ranking or causal effect estimate.",
+    "The model chooses test and correction candidates within a fixed domain.",
+    "Pi reports provider token accounting. Local dollar cost is unmeasured; energy and hardware costs are excluded."
+  ],
+  "environment": {
+    "docker": "29.8.0",
+    "compose": "5.5.1",
+    "image_id": "sha256:1ffa9b0a78ca5bc950924ddead624125d086d0d2ee12c8de892eef32acf29bf0",
+    "pi": "1.7.0",
+    "orchestration_sha256": "3bd815147d29bbb1d84e9b6b4b542a678f79851e69013b653a23093a5f2222dd",
+    "dockerfile_sha256": "0fa4b3194c0f0b6c76d706381cbbb049ba7a009013d52f63776443342d97ebef",
+    "compose_sha256": "b8d3a9d426a8775c6b774e82915fcdfdbc9d3fa347f64b829d308d9be9a8dc30"
+  },
+  "verification": {
+    "investigation": {
+      "schema_version": 1,
+      "id": "HKDF-001",
+      "claim": "For RFC 5869 HKDF-SHA-256, this educational wrapper passes caller salt and context through and derives the requested number of bytes. Its local API rejects non-byte inputs, non-integer lengths and lengths outside 0 through 255 * HashLen.",
+      "specification": "RFC 5869 (May 2010), sections 2.2–2.3 and Appendix A.1–A.3",
+      "sources": [
+        "https://www.rfc-editor.org/rfc/rfc5869.html",
+        "https://cryptography.io/en/50.0.1/hazmat/primitives/key-derivation-functions/#hkdf"
+      ],
+      "assumptions": [
+        "All inputs, failures and proposals concern a synthetic local wrapper using public fixtures.",
+        "The wrapper contract adds strict Python type checks. RFC 5869 does not define Python exceptions.",
+        "RFC vectors anchor the separate HMAC oracle. Both code paths can share lower-level cryptographic dependencies."
+      ],
+      "environment": "crypto-lab",
+      "verification": [
+        "known-answer",
+        "differential",
+        "generated",
+        "negative",
+        "mutation",
+        "regression",
+        "lean"
+      ],
+      "resources": {
+        "network_access": false,
+        "verification_timeout_seconds": 60,
+        "model_timeout_seconds": 180,
+        "max_output_tokens": 480
+      },
+      "evidence": {
+        "preserve_failures": true,
+        "preserve_test_results": true,
+        "preserve_assumptions": true,
+        "preserve_corrections": true
+      }
+    },
+    "tools": {
+      "python": "3.13.18",
+      "cryptography": "50.0.1",
+      "openssl": "OpenSSL 4.0.2 25 Aug 2026",
+      "lean": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+      "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.36",
+      "cpu": "12th Gen Intel(R) Core(TM) i9-12900KF"
+    },
+    "isolation": {
+      "uid": 65534,
+      "interfaces": [
+        "lo"
+      ],
+      "root_read_only": true,
+      "process_status": {
+        "CapEff": "0000000000000000",
+        "NoNewPrivs": "1"
+      }
+    },
+    "inputs": {
+      "fixtures.json": "10216e68f3d196ffc1d10447de6b894110a56e137e0bda5ad0cfb766be1b98cb",
+      "investigation.json": "689e37aa2699dbea8eb89c95a8d6ce571e419bfc03c32f8ffd6e5e9488742680",
+      "verify.py": "979c624ee5440b77ce9218590781fd3e41275e096091e9a216eb6dac84a50b0f",
+      "verified.lean": "eb3c2d0ae3003f62a5413d260c96d2260285d23c880dddcc85123d98accc3e2a",
+      "rejected.lean": "bda2eac6388214a10bae2cf86121284535ccfec324490a4917c0ec442f870c85",
+      "bench.py": "6e067df78191c55cc39fee62771b8b4aabd681c9ed02265f4e97c90dd308d81b",
+      "mathematics.py": "098f51addad93130eaad69e38815d096f43f2f2857265040db85d5ca31964a0a",
+      "lab.py": "b0d566222e2d9de6b1e28674e24c4f8d997d060127723557fe860450ccc4ffae"
+    },
+    "checks": {
+      "counts": {
+        "valid_cases": 35,
+        "negative_cases": 4,
+        "fixture_controls": 1
+      },
+      "fixtures": {
+        "rfc_oracle_agrees": {
+          "rfc_a1": true,
+          "rfc_a2": true,
+          "rfc_a3": true
+        },
+        "corrupted_fixture": {
+          "passed": false,
+          "expected": {
+            "length": 42,
+            "sha256": "d9571748eda55c6a47484901fcd9b32e02a98823d4ce6a2cda3966c55c309059"
+          },
+          "observed": {
+            "length": 42,
+            "sha256": "b421bf493199866037dfe54b7dc67467326bad6055cdb78e48525eb1db5841a8"
+          }
+        },
+        "shared_oracle_control": {
+          "two_faulty_calls_agree": true,
+          "faulty_result_matches_published_output": false
+        }
+      },
+      "initial_run": {
+        "rfc_a1": {
+          "passed": false,
+          "expected": {
+            "length": 42,
+            "sha256": "b421bf493199866037dfe54b7dc67467326bad6055cdb78e48525eb1db5841a8"
+          },
+          "observed": {
+            "length": 42,
+            "sha256": "d9be3ff8ffec5e30df2cbc6e5208a436855f84a9b3001edb62af9e1ed4d888b5"
+          }
+        },
+        "rfc_a2": {
+          "passed": false,
+          "expected": {
+            "length": 82,
+            "sha256": "c6feb19782c9686b4e792969efbd3ead98abd7db6a80ccf9f0aab6153d1bd817"
+          },
+          "observed": {
+            "length": 42,
+            "sha256": "8fae152ae2e2825121eaaccddf89ce07f8916ce1a28644f3da527719ecedc3f6"
+          }
+        },
+        "rfc_a3": {
+          "passed": true,
+          "expected": {
+            "length": 42,
+            "sha256": "7e14ecaea4564ea9da0b26ee5531e1c248a7b6a4e90a9ba6719b11ab87c06f5f"
+          },
+          "observed": {
+            "length": 42,
+            "sha256": "7e14ecaea4564ea9da0b26ee5531e1c248a7b6a4e90a9ba6719b11ab87c06f5f"
+          }
+        },
+        "zero": {
+          "passed": false,
+          "expected": {
+            "length": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "observed": {
+            "length": 42,
+            "sha256": "a3d238eb20328e6e872297c6aa39491fb6559af14fdbe0018d2930e035ac90fd"
+          }
+        },
+        "block_edge": {
+          "passed": false,
+          "cases": [
+            {
+              "passed": false,
+              "expected": {
+                "length": 31,
+                "sha256": "f5455dabf43e498dadb3f4b5b7ad0673afbfceea9a9bb8e5e2b8a9832cd7a50a"
+              },
+              "observed": {
+                "length": 42,
+                "sha256": "a3d238eb20328e6e872297c6aa39491fb6559af14fdbe0018d2930e035ac90fd"
+              }
+            },
+            {
+              "passed": false,
+              "expected": {
+                "length": 32,
+                "sha256": "a0a4f9a08a471a64393bed5b528546dd180bbc773a4cd632934b46e6ee31d9a8"
+              },
+              "observed": {
+                "length": 42,
+                "sha256": "a3d238eb20328e6e872297c6aa39491fb6559af14fdbe0018d2930e035ac90fd"
+              }
+            },
+            {
+              "passed": false,
+              "expected": {
+                "length": 33,
+                "sha256": "c359d5dc4c78085b616fa006bf715abb05f2c69011899417e163b5108b7f2752"
+              },
+              "observed": {
+                "length": 42,
+                "sha256": "a3d238eb20328e6e872297c6aa39491fb6559af14fdbe0018d2930e035ac90fd"
+              }
+            }
+          ]
+        },
+        "prefix": {
+          "passed": false,
+          "expected": {
+            "length": 42,
+            "sha256": "a3d238eb20328e6e872297c6aa39491fb6559af14fdbe0018d2930e035ac90fd"
+          },
+          "observed": {
+            "length": 31,
+            "sha256": "dd416368c231e3bf3b0ce2868f46c8c2d6b595edcfca3e81837c5a693452585f"
+          }
+        },
+        "contexts": {
+          "passed": false,
+          "cases": [
+            {
+              "passed": false,
+              "expected": {
+                "length": 33,
+                "sha256": "5f0155265b212380aa773515a6ad793ada5422f912e7339d8fa45979783ada3a"
+              },
+              "observed": {
+                "length": 42,
+                "sha256": "a3d238eb20328e6e872297c6aa39491fb6559af14fdbe0018d2930e035ac90fd"
+              }
+            },
+            {
+              "passed": false,
+              "expected": {
+                "length": 33,
+                "sha256": "8352f86b4512de31829290bf4763b54b7e6b4daf8dc1bce148fcbb282bd727d6"
+              },
+              "observed": {
+                "length": 42,
+                "sha256": "a3d238eb20328e6e872297c6aa39491fb6559af14fdbe0018d2930e035ac90fd"
+              }
+            }
+          ]
+        },
+        "max": {
+          "passed": false,
+          "expected": {
+            "length": 8160,
+            "sha256": "c7ea159cfb103e26d6e6cfca0400a03a726ab895060638d0c7c0058c74fc1993"
+          },
+          "observed": {
+            "length": 42,
+            "sha256": "a3d238eb20328e6e872297c6aa39491fb6559af14fdbe0018d2930e035ac90fd"
+          }
+        },
+        "too_long": {
+          "passed": true,
+          "expected": "ValueError",
+          "observed": "ValueError"
+        },
+        "negative": {
+          "passed": true,
+          "expected": "ValueError",
+          "observed": "ValueError"
+        },
+        "bool_length": {
+          "passed": true,
+          "expected": "TypeError",
+          "observed": "TypeError"
+        },
+        "wrong_type": {
+          "passed": true,
+          "expected": "TypeError",
+          "observed": "TypeError"
+        },
+        "generated": {
+          "passed": false,
+          "cases": [
+            {
+              "passed": false,
+              "expected": {
+                "length": 44,
+                "sha256": "8a937743ebd675627974226b6f2ef83cdd09dea379b867e28ab3feeec39cd727"
+              },
+              "observed": {
+                "length": 42,
+                "sha256": "72423b4e6f1cc5c28eefc47fbd46da80094a59a8e65a42737a33ec96fb03544e"
+              }
+            },
+            {
+              "passed": false,
+              "expected": {
+                "length": 115,
+                "sha256": "97ae0c95ee842bc36be58503a6b0f4880902a8e120446babea9ac04bd9b0712a"
+              },
+              "observed": {
+                "length": 42,
+                "sha256": "087620eff9e096caaa4a1ed7d56469f48c3817e52fa99151575dfc03433618eb"
+              }
+            },
+            {
+              "passed": false,
+              "expected": {
+                "length": 21,
+                "sha256": "0a64e1fc677d1e84408716979f4ac0b66c979f136394098a6e9119bcd46edc75"
+              },
+              "observed": {
+                "length": 42,
+                "sha256": "c3b51ab830fd40a8999fa822e9e25a1ed855dbdb1f59ab2bde6754d51edcb50a"
+              }
+            },
+            {
+              "passed": false,
+              "expected": {
+                "length": 97,
+                "sha256": "43cef0d67138c7b424fb12f21c358660b3ded169f20291dfa78e3eb875dbf277"
+              },
+              "observed": {
+                "length": 42,
+                "sha256": "d3257b8eb7cd7dbd1df871e1f98b63caf7e0194e3fd83e77b2a72b56b39552a1"
+              }
+            },
+            {
+              "passed": false,
+              "expected": {
+                "length": 25,
+                "sha256": "3565ad0f3fbe57b13d98c941e05f8abd741b3a522b9e1d8f98cbcbf4b89293f0"
+              },
+              "observed": {
+                "length": 42,
+                "sha256": "17b8b4bf12456cfb72d905f9c926672ae530a6711b2dc973010a973efcdf0d04"
+              }
+            },
+            {
+              "passed": false,
+              "expected": {
+                "length": 14,
+                "sha256": "b19b3fc1be8d238f09d136db6f4ad61102cfb91296d35f577b5628f417a91989"
+              },
+              "observed": {
+                "length": 42,
+                "sha256": "12ff2cb65d4dfb6dcc0a8539ba2b64ff0e7233099869d59274d9d5347e669d38"
+              }
+            },
+            {
+              "passed": false,
+              "expected": {
+                "length": 34,
+                "sha256": "c8993e152aba002b11531c24b0645425fdd2de5aab1a797e2e7fac06317e8952"
+              },
+              "observed": {
+                "length": 42,
+                "sha256": "42af3a8d7cffb76a1abf48b7dd2cac31aa98547673c9976e3d3960ad2e21f93b"
+              }
+            },
+            {
+              "passed": false,
+              "expected": {
+                "length": 31,
+                "sha256": "d695ec520b3b9504bd332d4992c69037c0c0aa50e89a0a3a569f0ef853e70195"
+              },
+              "observed": {
+                "length": 42,
+                "sha256": "c86f4f80ee474e7e15364c0205a33eb187ec0246cbdf339d0c55edcd91a079bd"
+              }
+            },
+            {
+              "passed": false,
+              "expected": {
+                "length": 42,
+                "sha256": "afa171373bce122256df8f18eeed218f57752f9db2a775570679acde593052ed"
+              },
+              "observed": {
+                "length": 42,
+                "sha256": "8de9a474be0dce9db0eb3301a755094a098acf582012b41049fbc3cd642d445f"
+              }
+            },
+            {
+              "passed": false,
+              "expected": {
+                "length": 120,
+                "sha256": "2c443c8dfb229f2fd58d7e44995ac7836acf0ee9d01b6f1bf5c0568042e32b9b"
+              },
+              "observed": {
+                "length": 42,
+                "sha256": "f077ff953a7c62fff116942c79c02eff7516f17bd95a85c888fd3379bdcf4bf1"
+              }
+            },
+            {
+              "passed": false,
+              "expected": {
+                "length": 35,
+                "sha256": "22104ccdad2abf84e8987809cbc1e859122c310d4a4275c2a0962a99383424df"
+              },
+              "observed": {
+                "length": 42,
+                "sha256": "501a2f3ee7f5230483e8bd02e3689e44a0b5ed674cd2abafaed65887f9c48143"
+              }
+            },
+            {
+              "passed": false,
+              "expected": {
+                "length": 25,
+                "sha256": "235d3d81cef87678a5e96a2d8e04a473ff9842ce692a6bf6589922dfc0bceaf0"
+              },
+              "observed": {
+                "length": 42,
+                "sha256": "8b1f1bbe4d5e239f7bb75fd942e23a0967637591183dcb06d5c84a9694a51135"
+              }
+            },
+            {
+              "passed": false,
+              "expected": {
+                "length": 21,
+                "sha256": "e19273c9e17a3292b9219c46eab10d61a86b95c0e7626c073f859bb9b132f7f7"
+              },
+              "observed": {
+                "length": 42,
+                "sha256": "d27db84d7aa09721ca883d196b3e5d13fe0c61d4b25d63bed69c2da95294494d"
+              }
+            },
+            {
+              "passed": false,
+              "expected": {
+                "length": 105,
+                "sha256": "d46af8170cf3dd792efa045648d6231cdc5d65b6ae0210c989533171156c590b"
+              },
+              "observed": {
+                "length": 42,
+                "sha256": "73fe7e466b075e00eaaa2dc7437712e0e443317e01c7dda5f689f5928f469fff"
+              }
+            },
+            {
+              "passed": false,
+              "expected": {
+                "length": 18,
+                "sha256": "86bb38787f67f2bccfeae820e961d383d1bac2f633ed6e610fd5807ce18990aa"
+              },
+              "observed": {
+                "length": 42,
+                "sha256": "78d329ec3c0dd20788c6c79df642081b334f6c4b6a11cff61b545d4f6982c182"
+              }
+            },
+            {
+              "passed": false,
+              "expected": {
+                "length": 53,
+                "sha256": "c2b1e088a96e79a210fa82483af15b9587c977471e5340d4c58f8377287d1340"
+              },
+              "observed": {
+                "length": 42,
+                "sha256": "14b8e53a7c6d6dd45968802d571eb5262aa6760091c99c02d8adb223efd5280c"
+              }
+            },
+            {
+              "passed": false,
+              "expected": {
+                "length": 4,
+                "sha256": "62fb1e009a980d5093f36cceebe7b981705397753b5dabfffbc24ec829396598"
+              },
+              "observed": {
+                "length": 42,
+                "sha256": "bdb27cea89202be62bb8f6215a541a99c7788ee73276005b1dff572b37e85b4c"
+              }
+            },
+            {
+              "passed": false,
+              "expected": {
+                "length": 79,
+                "sha256": "dd5f511bb07d328801a629c108c8b7b02fd0b81f64c6d14597f367f1ca572633"
+              },
+              "observed": {
+                "length": 42,
+                "sha256": "fde26f2981ae7b287b472ce4c8d67fe871ae3de583291d26d3ff8a92bb97a701"
+              }
+            },
+            {
+              "passed": false,
+              "expected": {
+                "length": 47,
+                "sha256": "09ae1e9e13324d470425e6b0ab054e7e2ac3f66992909aab96ad2422442e4b80"
+              },
+              "observed": {
+                "length": 42,
+                "sha256": "5b8ad2da737147495c50d09340f19c88c9a687cea66e135c795b5f3c9cd53c55"
+              }
+            },
+            {
+              "passed": false,
+              "expected": {
+                "length": 84,
+                "sha256": "b673f811701f0b7921458906a0272ad37e3004a76c8e3fd3e253213eb9966639"
+              },
+              "observed": {
+                "length": 42,
+                "sha256": "71f09ad2cfaf55c1b2686464985ae836237f07a5ce5c36250d64d49cad20d6d0"
+              }
+            },
+            {
+              "passed": false,
+              "expected": {
+                "length": 6,
+                "sha256": "31f4020659494526751d3c2857e2e4e152922f3ee4064ac7735b4fb9a7960bc8"
+              },
+              "observed": {
+                "length": 42,
+                "sha256": "988a5fa8e7c8fa26c228b5e8cef1e174cdaeb7cf86e372e594cd6f2e190716f7"
+              }
+            },
+            {
+              "passed": false,
+              "expected": {
+                "length": 112,
+                "sha256": "ea53ca9bacd7cc484d221c5167dbe9395bf9d64baf9891248fb21742d08d2d21"
+              },
+              "observed": {
+                "length": 42,
+                "sha256": "98cf70107c50d16d29e1c912799e47af9d4c350bebf3f7fd5f5345de8117e15e"
+              }
+            },
+            {
+              "passed": false,
+              "expected": {
+                "length": 3,
+                "sha256": "80cc6843e156d18783053c9faaaf33675c592a7f10d02aa0534d4a90acebb92d"
+              },
+              "observed": {
+                "length": 42,
+                "sha256": "4ded49077e71b52f47bc6da904a48e79044011b7fa55008310694b682b782fb0"
+              }
+            },
+            {
+              "passed": false,
+              "expected": {
+                "length": 41,
+                "sha256": "83a10053472e85fccf3fd4587f85269b453aabd32431fce94e3dd16bb102e6eb"
+              },
+              "observed": {
+                "length": 42,
+                "sha256": "d90022060a3d9bef85c8a21f8d8d6e26f9298ff8032f7096b1473296f9e7a0fe"
+              }
+            }
+          ]
+        }
+      },
+      "accepted_requalification": {
+        "rfc_a1": {
+          "passed": true,
+          "expected": {
+            "length": 42,
+            "sha256": "b421bf493199866037dfe54b7dc67467326bad6055cdb78e48525eb1db5841a8"
+          },
+          "observed": {
+            "length": 42,
+            "sha256": "b421bf493199866037dfe54b7dc67467326bad6055cdb78e48525eb1db5841a8"
+          }
+        },
+        "rfc_a2": {
+          "passed": true,
+          "expected": {
+            "length": 82,
+            "sha256": "c6feb19782c9686b4e792969efbd3ead98abd7db6a80ccf9f0aab6153d1bd817"
+          },
+          "observed": {
+            "length": 82,
+            "sha256": "c6feb19782c9686b4e792969efbd3ead98abd7db6a80ccf9f0aab6153d1bd817"
+          }
+        },
+        "rfc_a3": {
+          "passed": true,
+          "expected": {
+            "length": 42,
+            "sha256": "7e14ecaea4564ea9da0b26ee5531e1c248a7b6a4e90a9ba6719b11ab87c06f5f"
+          },
+          "observed": {
+            "length": 42,
+            "sha256": "7e14ecaea4564ea9da0b26ee5531e1c248a7b6a4e90a9ba6719b11ab87c06f5f"
+          }
+        },
+        "zero": {
+          "passed": true,
+          "expected": {
+            "length": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "observed": {
+            "length": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "block_edge": {
+          "passed": true,
+          "cases": [
+            {
+              "passed": true,
+              "expected": {
+                "length": 31,
+                "sha256": "f5455dabf43e498dadb3f4b5b7ad0673afbfceea9a9bb8e5e2b8a9832cd7a50a"
+              },
+              "observed": {
+                "length": 31,
+                "sha256": "f5455dabf43e498dadb3f4b5b7ad0673afbfceea9a9bb8e5e2b8a9832cd7a50a"
+              }
+            },
+            {
+              "passed": true,
+              "expected": {
+                "length": 32,
+                "sha256": "a0a4f9a08a471a64393bed5b528546dd180bbc773a4cd632934b46e6ee31d9a8"
+              },
+              "observed": {
+                "length": 32,
+                "sha256": "a0a4f9a08a471a64393bed5b528546dd180bbc773a4cd632934b46e6ee31d9a8"
+              }
+            },
+            {
+              "passed": true,
+              "expected": {
+                "length": 33,
+                "sha256": "c359d5dc4c78085b616fa006bf715abb05f2c69011899417e163b5108b7f2752"
+              },
+              "observed": {
+                "length": 33,
+                "sha256": "c359d5dc4c78085b616fa006bf715abb05f2c69011899417e163b5108b7f2752"
+              }
+            }
+          ]
+        },
+        "prefix": {
+          "passed": true,
+          "expected": {
+            "length": 31,
+            "sha256": "f5455dabf43e498dadb3f4b5b7ad0673afbfceea9a9bb8e5e2b8a9832cd7a50a"
+          },
+          "observed": {
+            "length": 31,
+            "sha256": "f5455dabf43e498dadb3f4b5b7ad0673afbfceea9a9bb8e5e2b8a9832cd7a50a"
+          }
+        },
+        "contexts": {
+          "passed": true,
+          "cases": [
+            {
+              "passed": true,
+              "expected": {
+                "length": 33,
+                "sha256": "5f0155265b212380aa773515a6ad793ada5422f912e7339d8fa45979783ada3a"
+              },
+              "observed": {
+                "length": 33,
+                "sha256": "5f0155265b212380aa773515a6ad793ada5422f912e7339d8fa45979783ada3a"
+              }
+            },
+            {
+              "passed": true,
+              "expected": {
+                "length": 33,
+                "sha256": "8352f86b4512de31829290bf4763b54b7e6b4daf8dc1bce148fcbb282bd727d6"
+              },
+              "observed": {
+                "length": 33,
+                "sha256": "8352f86b4512de31829290bf4763b54b7e6b4daf8dc1bce148fcbb282bd727d6"
+              }
+            }
+          ]
+        },
+        "max": {
+          "passed": true,
+          "expected": {
+            "length": 8160,
+            "sha256": "c7ea159cfb103e26d6e6cfca0400a03a726ab895060638d0c7c0058c74fc1993"
+          },
+          "observed": {
+            "length": 8160,
+            "sha256": "c7ea159cfb103e26d6e6cfca0400a03a726ab895060638d0c7c0058c74fc1993"
+          }
+        },
+        "too_long": {
+          "passed": true,
+          "expected": "ValueError",
+          "observed": "ValueError"
+        },
+        "negative": {
+          "passed": true,
+          "expected": "ValueError",
+          "observed": "ValueError"
+        },
+        "bool_length": {
+          "passed": true,
+          "expected": "TypeError",
+          "observed": "TypeError"
+        },
+        "wrong_type": {
+          "passed": true,
+          "expected": "TypeError",
+          "observed": "TypeError"
+        },
+        "generated": {
+          "passed": true,
+          "cases": [
+            {
+              "passed": true,
+              "expected": {
+                "length": 44,
+                "sha256": "8a937743ebd675627974226b6f2ef83cdd09dea379b867e28ab3feeec39cd727"
+              },
+              "observed": {
+                "length": 44,
+                "sha256": "8a937743ebd675627974226b6f2ef83cdd09dea379b867e28ab3feeec39cd727"
+              }
+            },
+            {
+              "passed": true,
+              "expected": {
+                "length": 115,
+                "sha256": "97ae0c95ee842bc36be58503a6b0f4880902a8e120446babea9ac04bd9b0712a"
+              },
+              "observed": {
+                "length": 115,
+                "sha256": "97ae0c95ee842bc36be58503a6b0f4880902a8e120446babea9ac04bd9b0712a"
+              }
+            },
+            {
+              "passed": true,
+              "expected": {
+                "length": 21,
+                "sha256": "0a64e1fc677d1e84408716979f4ac0b66c979f136394098a6e9119bcd46edc75"
+              },
+              "observed": {
+                "length": 21,
+                "sha256": "0a64e1fc677d1e84408716979f4ac0b66c979f136394098a6e9119bcd46edc75"
+              }
+            },
+            {
+              "passed": true,
+              "expected": {
+                "length": 97,
+                "sha256": "43cef0d67138c7b424fb12f21c358660b3ded169f20291dfa78e3eb875dbf277"
+              },
+              "observed": {
+                "length": 97,
+                "sha256": "43cef0d67138c7b424fb12f21c358660b3ded169f20291dfa78e3eb875dbf277"
+              }
+            },
+            {
+              "passed": true,
+              "expected": {
+                "length": 25,
+                "sha256": "3565ad0f3fbe57b13d98c941e05f8abd741b3a522b9e1d8f98cbcbf4b89293f0"
+              },
+              "observed": {
+                "length": 25,
+                "sha256": "3565ad0f3fbe57b13d98c941e05f8abd741b3a522b9e1d8f98cbcbf4b89293f0"
+              }
+            },
+            {
+              "passed": true,
+              "expected": {
+                "length": 14,
+                "sha256": "b19b3fc1be8d238f09d136db6f4ad61102cfb91296d35f577b5628f417a91989"
+              },
+              "observed": {
+                "length": 14,
+                "sha256": "b19b3fc1be8d238f09d136db6f4ad61102cfb91296d35f577b5628f417a91989"
+              }
+            },
+            {
+              "passed": true,
+              "expected": {
+                "length": 34,
+                "sha256": "c8993e152aba002b11531c24b0645425fdd2de5aab1a797e2e7fac06317e8952"
+              },
+              "observed": {
+                "length": 34,
+                "sha256": "c8993e152aba002b11531c24b0645425fdd2de5aab1a797e2e7fac06317e8952"
+              }
+            },
+            {
+              "passed": true,
+              "expected": {
+                "length": 31,
+                "sha256": "d695ec520b3b9504bd332d4992c69037c0c0aa50e89a0a3a569f0ef853e70195"
+              },
+              "observed": {
+                "length": 31,
+                "sha256": "d695ec520b3b9504bd332d4992c69037c0c0aa50e89a0a3a569f0ef853e70195"
+              }
+            },
+            {
+              "passed": true,
+              "expected": {
+                "length": 42,
+                "sha256": "afa171373bce122256df8f18eeed218f57752f9db2a775570679acde593052ed"
+              },
+              "observed": {
+                "length": 42,
+                "sha256": "afa171373bce122256df8f18eeed218f57752f9db2a775570679acde593052ed"
+              }
+            },
+            {
+              "passed": true,
+              "expected": {
+                "length": 120,
+                "sha256": "2c443c8dfb229f2fd58d7e44995ac7836acf0ee9d01b6f1bf5c0568042e32b9b"
+              },
+              "observed": {
+                "length": 120,
+                "sha256": "2c443c8dfb229f2fd58d7e44995ac7836acf0ee9d01b6f1bf5c0568042e32b9b"
+              }
+            },
+            {
+              "passed": true,
+              "expected": {
+                "length": 35,
+                "sha256": "22104ccdad2abf84e8987809cbc1e859122c310d4a4275c2a0962a99383424df"
+              },
+              "observed": {
+                "length": 35,
+                "sha256": "22104ccdad2abf84e8987809cbc1e859122c310d4a4275c2a0962a99383424df"
+              }
+            },
+            {
+              "passed": true,
+              "expected": {
+                "length": 25,
+                "sha256": "235d3d81cef87678a5e96a2d8e04a473ff9842ce692a6bf6589922dfc0bceaf0"
+              },
+              "observed": {
+                "length": 25,
+                "sha256": "235d3d81cef87678a5e96a2d8e04a473ff9842ce692a6bf6589922dfc0bceaf0"
+              }
+            },
+            {
+              "passed": true,
+              "expected": {
+                "length": 21,
+                "sha256": "e19273c9e17a3292b9219c46eab10d61a86b95c0e7626c073f859bb9b132f7f7"
+              },
+              "observed": {
+                "length": 21,
+                "sha256": "e19273c9e17a3292b9219c46eab10d61a86b95c0e7626c073f859bb9b132f7f7"
+              }
+            },
+            {
+              "passed": true,
+              "expected": {
+                "length": 105,
+                "sha256": "d46af8170cf3dd792efa045648d6231cdc5d65b6ae0210c989533171156c590b"
+              },
+              "observed": {
+                "length": 105,
+                "sha256": "d46af8170cf3dd792efa045648d6231cdc5d65b6ae0210c989533171156c590b"
+              }
+            },
+            {
+              "passed": true,
+              "expected": {
+                "length": 18,
+                "sha256": "86bb38787f67f2bccfeae820e961d383d1bac2f633ed6e610fd5807ce18990aa"
+              },
+              "observed": {
+                "length": 18,
+                "sha256": "86bb38787f67f2bccfeae820e961d383d1bac2f633ed6e610fd5807ce18990aa"
+              }
+            },
+            {
+              "passed": true,
+              "expected": {
+                "length": 53,
+                "sha256": "c2b1e088a96e79a210fa82483af15b9587c977471e5340d4c58f8377287d1340"
+              },
+              "observed": {
+                "length": 53,
+                "sha256": "c2b1e088a96e79a210fa82483af15b9587c977471e5340d4c58f8377287d1340"
+              }
+            },
+            {
+              "passed": true,
+              "expected": {
+                "length": 4,
+                "sha256": "62fb1e009a980d5093f36cceebe7b981705397753b5dabfffbc24ec829396598"
+              },
+              "observed": {
+                "length": 4,
+                "sha256": "62fb1e009a980d5093f36cceebe7b981705397753b5dabfffbc24ec829396598"
+              }
+            },
+            {
+              "passed": true,
+              "expected": {
+                "length": 79,
+                "sha256": "dd5f511bb07d328801a629c108c8b7b02fd0b81f64c6d14597f367f1ca572633"
+              },
+              "observed": {
+                "length": 79,
+                "sha256": "dd5f511bb07d328801a629c108c8b7b02fd0b81f64c6d14597f367f1ca572633"
+              }
+            },
+            {
+              "passed": true,
+              "expected": {
+                "length": 47,
+                "sha256": "09ae1e9e13324d470425e6b0ab054e7e2ac3f66992909aab96ad2422442e4b80"
+              },
+              "observed": {
+                "length": 47,
+                "sha256": "09ae1e9e13324d470425e6b0ab054e7e2ac3f66992909aab96ad2422442e4b80"
+              }
+            },
+            {
+              "passed": true,
+              "expected": {
+                "length": 84,
+                "sha256": "b673f811701f0b7921458906a0272ad37e3004a76c8e3fd3e253213eb9966639"
+              },
+              "observed": {
+                "length": 84,
+                "sha256": "b673f811701f0b7921458906a0272ad37e3004a76c8e3fd3e253213eb9966639"
+              }
+            },
+            {
+              "passed": true,
+              "expected": {
+                "length": 6,
+                "sha256": "31f4020659494526751d3c2857e2e4e152922f3ee4064ac7735b4fb9a7960bc8"
+              },
+              "observed": {
+                "length": 6,
+                "sha256": "31f4020659494526751d3c2857e2e4e152922f3ee4064ac7735b4fb9a7960bc8"
+              }
+            },
+            {
+              "passed": true,
+              "expected": {
+                "length": 112,
+                "sha256": "ea53ca9bacd7cc484d221c5167dbe9395bf9d64baf9891248fb21742d08d2d21"
+              },
+              "observed": {
+                "length": 112,
+                "sha256": "ea53ca9bacd7cc484d221c5167dbe9395bf9d64baf9891248fb21742d08d2d21"
+              }
+            },
+            {
+              "passed": true,
+              "expected": {
+                "length": 3,
+                "sha256": "80cc6843e156d18783053c9faaaf33675c592a7f10d02aa0534d4a90acebb92d"
+              },
+              "observed": {
+                "length": 3,
+                "sha256": "80cc6843e156d18783053c9faaaf33675c592a7f10d02aa0534d4a90acebb92d"
+              }
+            },
+            {
+              "passed": true,
+              "expected": {
+                "length": 41,
+                "sha256": "83a10053472e85fccf3fd4587f85269b453aabd32431fce94e3dd16bb102e6eb"
+              },
+              "observed": {
+                "length": 41,
+                "sha256": "83a10053472e85fccf3fd4587f85269b453aabd32431fce94e3dd16bb102e6eb"
+              }
+            }
+          ]
+        }
+      },
+      "mutation_controls": {
+        "omit_salt": [
+          "rfc_a1",
+          "rfc_a2",
+          "block_edge",
+          "contexts",
+          "max",
+          "generated"
+        ],
+        "omit_info": [
+          "rfc_a1",
+          "rfc_a2",
+          "block_edge",
+          "contexts",
+          "max",
+          "generated"
+        ],
+        "reverse_info": [
+          "rfc_a1",
+          "rfc_a2",
+          "block_edge",
+          "max",
+          "generated"
+        ],
+        "fixed_length": [
+          "rfc_a2",
+          "zero",
+          "block_edge",
+          "prefix",
+          "contexts",
+          "max",
+          "generated"
+        ],
+        "extra_byte": [
+          "rfc_a1",
+          "rfc_a2",
+          "rfc_a3",
+          "zero",
+          "block_edge",
+          "prefix",
+          "contexts",
+          "max",
+          "generated"
+        ],
+        "wrong_max": [
+          "max"
+        ],
+        "bool_as_int": [
+          "bool_length"
+        ],
+        "zero_pad_empty_salt": []
+      },
+      "equivalent_mutations": [
+        "zero_pad_empty_salt"
+      ]
+    },
+    "formal": {
+      "positive": {
+        "exit_code": 0,
+        "output": "'hkdf_sha256_block_bound' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      "negative": {
+        "exit_code": 1,
+        "output": "rejected.lean:6:2: error: Tactic `decide` proved that the proposition\n  (8161 + 31) / 32 ≤ 255\nis false"
+      },
+      "accepted": true,
+      "negative_rejected": true,
+      "allowed_core_axioms": "[propext, Classical.choice, Quot.sound]"
+    },
+    "mathematics": {
+      "modular_inverse": 5,
+      "factorisation": [
+        13,
+        17
+      ],
+      "modular_power": 8,
+      "point_double": [
+        6,
+        3
+      ],
+      "noisy_candidates": [
+        14,
+        9,
+        4
+      ],
+      "lattice_vectors": [
+        [
+          4,
+          0
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          -3,
+          5
+        ]
+      ],
+      "truncated_hash_prefixes": [
+        "6b",
+        "6b"
+      ],
+      "p256_seed": {
+        "expected": "c49d360886e704936a6678e1139d26b7819f7e90",
+        "observed": "c49d360886e704936a6678e1139d26b7819f7e90",
+        "different_timestamp": true,
+        "different_candidate": true
+      }
+    },
+    "acceptance": "accepted on the fixed local suite",
+    "elapsed_seconds": 2.594744
+  },
+  "benchmark": {
+    "warmup_per_operation": 30,
+    "iterations_per_batch": 400,
+    "batches": 7,
+    "signature_message_bytes": 96,
+    "exclusions": [
+      "key generation",
+      "wire protocol",
+      "certificate encoding",
+      "network"
+    ],
+    "X25519": {
+      "public_share_bytes": 32,
+      "one_endpoint_exchange": {
+        "median_us": 22.42,
+        "batch_us_per_call": [
+          21.89,
+          23.2,
+          22.38,
+          23.81,
+          22.38,
+          22.42,
+          25.37
+        ]
+      }
+    },
+    "ML-KEM-768": {
+      "public_key_bytes": 1184,
+      "ciphertext_bytes": 1088,
+      "encapsulate": {
+        "median_us": 17.57,
+        "batch_us_per_call": [
+          15.28,
+          14.59,
+          18.94,
+          17.94,
+          17.57,
+          21.9,
+          15.83
+        ]
+      },
+      "decapsulate": {
+        "median_us": 25.09,
+        "batch_us_per_call": [
+          24.72,
+          27.27,
+          26.31,
+          25.09,
+          23.04,
+          25.82,
+          24.9
+        ]
+      }
+    },
+    "Ed25519": {
+      "public_key_bytes": 32,
+      "signature_bytes": 64,
+      "sign": {
+        "median_us": 24.32,
+        "batch_us_per_call": [
+          23.09,
+          34.24,
+          23.59,
+          22.56,
+          25.19,
+          24.32,
+          25.28
+        ]
+      },
+      "verify": {
+        "median_us": 72.05,
+        "batch_us_per_call": [
+          75.56,
+          72.76,
+          79.81,
+          71.83,
+          72.05,
+          69.87,
+          71.15
+        ]
+      }
+    },
+    "ML-DSA-65": {
+      "public_key_bytes": 1952,
+      "signature_bytes": 3309,
+      "sign": {
+        "median_us": 584.46,
+        "batch_us_per_call": [
+          597.5,
+          581.44,
+          550.47,
+          576.12,
+          589.92,
+          589.48,
+          584.46
+        ]
+      },
+      "verify": {
+        "median_us": 110.11,
+        "batch_us_per_call": [
+          109.98,
+          117.22,
+          110.62,
+          110.11,
+          109.39,
+          110.25,
+          108.43
+        ]
+      }
+    },
+    "elapsed_seconds": 2.429186
+  },
+  "total_wall_seconds": 42.174
+}
