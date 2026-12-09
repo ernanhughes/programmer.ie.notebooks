@@ -1,0 +1,741 @@
+{
+  "_comment": "Every number the article and the figures use comes from this file, data/raw, or a model computed from them. 'status' is observed | estimate | projection | target | illustrative. 'source' refers to a key in sources.",
+  "meta": {
+    "price_base": "constant 2025 prices",
+    "ledger_currency": "EUR",
+    "growth_model_currency": "USD (2025 market exchange rates, IMF WEO)",
+    "eur_usd_2025": {
+      "value": 1.1299831372549,
+      "source": "ECB_EXR",
+      "status": "observed",
+      "note": "ECB reference rate, 2025 annual average, USD per EUR"
+    },
+    "days_per_year": 365,
+    "start_year": 2025,
+    "end_year": 2075,
+    "retrieved": "2026-12-08"
+  },
+  "geography": {
+    "eu27": [
+      "AUT",
+      "BEL",
+      "BGR",
+      "HRV",
+      "CYP",
+      "CZE",
+      "DNK",
+      "EST",
+      "FIN",
+      "FRA",
+      "DEU",
+      "GRC",
+      "HUN",
+      "IRL",
+      "ITA",
+      "LVA",
+      "LTU",
+      "LUX",
+      "MLT",
+      "NLD",
+      "POL",
+      "PRT",
+      "ROU",
+      "SVK",
+      "SVN",
+      "ESP",
+      "SWE"
+    ],
+    "efta": [
+      "CHE",
+      "ISL",
+      "LIE",
+      "NOR"
+    ],
+    "uk": [
+      "GBR"
+    ],
+    "eu_non_nato": [
+      "AUT",
+      "CYP",
+      "IRL",
+      "MLT"
+    ],
+    "european_nato_non_eu": [
+      "GBR",
+      "NOR",
+      "ISL",
+      "TUR",
+      "ALB",
+      "MNE",
+      "MKD"
+    ],
+    "russia": [
+      "RUS"
+    ],
+    "usa": [
+      "USA"
+    ],
+    "china": [
+      "CHN"
+    ],
+    "_definitions": {
+      "wider_europe": "EU27 + UK + EFTA (growth model geography)",
+      "european_nato": "The 30 European NATO Allies: the 23 EU members that are Allies plus UK, Norway, Iceland, Turkiye, Albania, Montenegro, North Macedonia",
+      "european_nato_ex_turkiye": "Sensitivity: European NATO Allies excluding Turkiye"
+    }
+  },
+  "ledger": {
+    "china_goods_deficit_2025": {
+      "value_bn_eur": 359.8,
+      "scope": "EU27",
+      "category": "net bilateral goods balance",
+      "status": "observed",
+      "source": "EUROSTAT_CHINA",
+      "detail": "imports 559.4, exports 199.6"
+    },
+    "energy_imports_2025": {
+      "value_bn_eur": 336.7,
+      "scope": "EU27",
+      "category": "gross import expenditure (energy products)",
+      "status": "observed",
+      "source": "EUROSTAT_ENERGY"
+    },
+    "us_software_cloud": {
+      "value_bn_eur": 264.0,
+      "scope": "EU27 businesses",
+      "category": "gross commercial purchases benefiting the US economy",
+      "status": "estimate (consultancy)",
+      "source": "ASTERES"
+    },
+    "eu_goods_trade_surplus_2025": {
+      "value_bn_eur": 128.0,
+      "scope": "EU27 vs rest of world",
+      "category": "net goods balance",
+      "status": "observed",
+      "source": "EUROSTAT_TRADE_TOTAL"
+    },
+    "euro_area_current_account_2025": {
+      "value_bn_eur": 276.0,
+      "pct_gdp": 1.7,
+      "scope": "euro area",
+      "category": "current account balance",
+      "status": "observed",
+      "source": "ECB_BOP"
+    },
+    "eu_gdp_2025_eurostat": {
+      "value_bn_eur": 18885.1926,
+      "scope": "EU27",
+      "status": "observed",
+      "source": "EUROSTAT_GDP"
+    }
+  },
+  "defence": {
+    "benchmark_2025_pct": {
+      "value": 2.3,
+      "status": "observed (NATO estimate)",
+      "source": "NATO_5PCT",
+      "note": "European Allies and Canada combined, 2025. Applied uniformly to European Allies here; individual countries differ."
+    },
+    "target_total_pct": {
+      "value": 5.0,
+      "status": "target (2035)",
+      "source": "NATO_HAGUE"
+    },
+    "target_core_pct": {
+      "value": 3.5,
+      "status": "target (2035)",
+      "source": "NATO_HAGUE"
+    },
+    "target_wider_pct": {
+      "value": 1.5,
+      "status": "target (up to, 2035)",
+      "source": "NATO_HAGUE"
+    },
+    "nato_europe_canada_2025_bn_usd_2021prices": {
+      "value": 574,
+      "status": "observed (NATO estimate)",
+      "source": "NATO_SGAR25"
+    },
+    "settlement_sensitivity_total_pct": {
+      "value": 3.0,
+      "status": "illustrative",
+      "source": "AUTHOR",
+      "note": "Conditional on a credible, durable security settlement. Not a forecast."
+    },
+    "share_of_difference_available_for_civilian_use": {
+      "value": 0.5,
+      "status": "illustrative",
+      "source": "AUTHOR",
+      "note": "Part of the wider 1.5% category is infrastructure or resilience that would be built anyway or relabelled."
+    },
+    "civilian_allocation_shares": {
+      "value": {
+        "Energy infrastructure": 0.4,
+        "AI and computing infrastructure": 0.2,
+        "Robotics and industrial automation": 0.15,
+        "Research and business development": 0.25
+      },
+      "status": "illustrative",
+      "source": "AUTHOR"
+    },
+    "ecb_additional_public_defence_bn_eur": {
+      "value": 320,
+      "scope": "EU27, average 2025-31",
+      "status": "estimate",
+      "source": "ECB_BLOG_2025"
+    },
+    "esm_fiscal_recovery_no_spillover": {
+      "value": 0.25,
+      "status": "model estimate",
+      "source": "ESM_2026"
+    },
+    "esm_fiscal_recovery_with_spillover": {
+      "value": 0.53,
+      "status": "model estimate (upper bound: closed euro area, domestic procurement)",
+      "source": "ESM_2026"
+    },
+    "kiel_gdp_gain_pct_range": {
+      "value": [
+        0.9,
+        1.5
+      ],
+      "status": "model estimate",
+      "source": "KIEL_GUNS",
+      "note": "If spending rose from 2% to 3.5% of GDP and shifted to high-tech, European-made procurement"
+    },
+    "stamegna_jobs_per_bn_arms": {
+      "value": {
+        "Germany": 3800,
+        "Italy": 2900,
+        "Spain": 6000
+      },
+      "status": "input-output estimate",
+      "source": "PEPS_2024"
+    },
+    "stamegna_output_multipliers": {
+      "value": {
+        "Arms": [
+          1.23,
+          0.74,
+          1.28
+        ],
+        "Environment": [
+          1.72,
+          1.87,
+          1.72
+        ],
+        "Education": [
+          1.2,
+          0.9,
+          1.17
+        ],
+        "Health": [
+          1.32,
+          1.51,
+          1.32
+        ]
+      },
+      "countries": [
+        "Germany",
+        "Italy",
+        "Spain"
+      ],
+      "status": "input-output estimate",
+      "source": "PEPS_2024"
+    },
+    "sipri_us_share_european_nato_arms_imports_2020_24_pct": {
+      "value": 64,
+      "status": "observed",
+      "source": "SIPRI_2025"
+    },
+    "esm_eu_defence_pct_gdp": {
+      "value": {
+        "1995": 1.6,
+        "2014": 1.1
+      },
+      "status": "observed",
+      "source": "ESM_2026"
+    },
+    "depreciation_military_equipment": {
+      "value": 0.08,
+      "status": "illustrative",
+      "source": "AUTHOR"
+    },
+    "depreciation_productive_infrastructure": {
+      "value": 0.035,
+      "status": "illustrative",
+      "source": "AUTHOR"
+    }
+  },
+  "investment_needs": {
+    "ecb_strategic_additional_bn_eur": {
+      "value": 1200,
+      "previous": 800,
+      "scope": "EU27, average 2025-31, total public+private",
+      "status": "estimate",
+      "source": "ECB_BLOG_2025"
+    },
+    "ecb_public_need_bn_eur": {
+      "value": 510,
+      "scope": "EU27",
+      "status": "estimate",
+      "source": "ECB_BLOG_2025"
+    },
+    "ecb_funding_gap_bn_eur": {
+      "value": 106,
+      "scope": "EU27",
+      "status": "estimate (at least)",
+      "source": "ECB_BLOG_2025"
+    },
+    "draghi_additional_bn_eur": {
+      "value": [
+        750,
+        800
+      ],
+      "pct_gdp_2023": [
+        4.4,
+        4.7
+      ],
+      "scope": "EU27, annual, Commission estimates",
+      "status": "estimate",
+      "source": "DRAGHI"
+    },
+    "aeap_savings_bn_eur": {
+      "value": {
+        "2025": 45,
+        "2030": 130,
+        "2040": 260
+      },
+      "scope": "EU27, annual energy-cost savings",
+      "status": "Commission estimate, conditional on full implementation",
+      "source": "AEAP"
+    }
+  },
+  "energy_shock": {
+    "ecb_tot_loss_pp_gdp": {
+      "value": 2.4,
+      "period": "2021Q3-2022Q3",
+      "scope": "euro area",
+      "status": "estimate",
+      "source": "ECB_TOT_2023"
+    },
+    "ecb_income_component_pp": {
+      "value": 1.7,
+      "source": "ECB_TOT_2023"
+    },
+    "ecb_expenditure_component_pp": {
+      "value": 0.7,
+      "source": "ECB_TOT_2023"
+    },
+    "ecb_production_network_direct_pp": {
+      "value": -0.6,
+      "source": "ECB_TOT_2023"
+    },
+    "ecb_production_network_total_pp": {
+      "value": -0.9,
+      "source": "ECB_TOT_2023"
+    },
+    "ecb_svar_gdp_pp": {
+      "value": -1.5,
+      "source": "ECB_TOT_2023"
+    },
+    "ecb_bottom_quintile_energy_share_pct": {
+      "value": 12,
+      "source": "ECB_TOT_2023"
+    },
+    "ecb_top_quintile_energy_share_pct": {
+      "value": 4,
+      "source": "ECB_TOT_2023"
+    }
+  },
+  "cooperation": {
+    "ifo_deep_russia_real_income_pct": {
+      "value": 3.1,
+      "source": "IFO_BST_2016"
+    },
+    "ifo_shallow_russia_real_income_pct": {
+      "value": 1.6,
+      "source": "IFO_BST_2016"
+    },
+    "ifo_tariff_only_russia_pct": {
+      "value": 0.4,
+      "source": "IFO_BST_2016"
+    },
+    "ifo_deep_eu_real_income_pct": {
+      "value": 0.3,
+      "source": "IFO_BST_2016"
+    },
+    "ifo_germany_real_income_pct": {
+      "value": 0.2,
+      "source": "IFO_BST_2016"
+    },
+    "ifo_russia_exports_to_eu_pct": {
+      "value": 32,
+      "source": "IFO_BST_2016"
+    },
+    "ifo_eu_exports_to_eeu_pct": {
+      "value": 60,
+      "source": "IFO_BST_2016"
+    },
+    "ifo_germany_exports_to_eeu_pct": {
+      "value": 59,
+      "source": "IFO_BST_2016"
+    },
+    "ifo_russia_eur_per_capita": {
+      "value": 235,
+      "source": "IFO_2017"
+    },
+    "ifo_germany_eur_per_capita": {
+      "value": 91,
+      "source": "IFO_2017"
+    },
+    "ifo_ukraine_deep_pct": {
+      "value": -0.2,
+      "source": "IFO_BST_2016",
+      "note": "EU-EEU scenario excluding Ukraine"
+    },
+    "ifo_belarus_deep_pct": {
+      "value": 4.9,
+      "source": "IFO_BST_2016"
+    },
+    "ifo_kazakhstan_deep_pct": {
+      "value": 1.7,
+      "source": "IFO_BST_2016"
+    }
+  },
+  "ai": {
+    "mckinsey_value_2030_tn_usd": {
+      "value": {
+        "gradual": 1.1,
+        "midpoint": 1.9
+      },
+      "scope": "10 European economies, nominal USD, value of automatable work hours, not GDP",
+      "source": "MGI_2026"
+    },
+    "mckinsey_automatable_hours_pct": {
+      "value": {
+        "total": 58,
+        "agents": 44,
+        "robots": 14
+      },
+      "source": "MGI_2026"
+    },
+    "imf_tfp_gain_5y_pct": {
+      "value": 1.0,
+      "scope": "31 European countries",
+      "source": "IMF_AI_2025"
+    },
+    "imf_regulation_reduction_pct": {
+      "value": 30,
+      "note": "over 30% if AI exposure 50% lower in affected tasks",
+      "source": "IMF_AI_2025"
+    },
+    "ai_index_private_investment_bn_usd_2025": {
+      "value": {
+        "United States": 285.9,
+        "Europe": 20.9,
+        "China": 12.4
+      },
+      "source": "AI_INDEX_2026"
+    },
+    "ai_index_notable_models_2025": {
+      "value": {
+        "United States": 50,
+        "China": 30
+      },
+      "source": "AI_INDEX_2026",
+      "note": "Europe not verified as a single count; UK and France appear among smaller producers"
+    },
+    "ifr_installations_2024": {
+      "value": {
+        "China": 295000,
+        "European Union": 67800,
+        "United States (derived)": 34068
+      },
+      "source": "IFR_2025",
+      "note": "US derived as 68% of the Americas' 50,100 units"
+    }
+  },
+  "energy_frontier": {
+    "_note": "Existing generation in TWh, latest year verified. 'prospective' only where a quantified, sourced estimate exists; otherwise qualitative.",
+    "Iceland": {
+      "existing_twh": 20.1,
+      "year": "latest Orkustofnun annual",
+      "prospective_twh": 30,
+      "prospective_note": "Government view of additional hydro (secondary source)",
+      "source": "ORKUSTOFNUN",
+      "qualitative": "Hydro + geothermal; grid and consent constraints"
+    },
+    "Greenland": {
+      "existing_twh": null,
+      "prospective_twh": 9.5,
+      "prospective_note": "Two tendered hydro sites (government documents, secondary report)",
+      "source": "GREENLAND_HYDRO",
+      "qualitative": "Large undeveloped hydro; Greenlandic consent and infrastructure"
+    },
+    "Norway": {
+      "existing_twh": 161.8,
+      "year": 2025,
+      "net_export_twh": 22.8,
+      "source": "SSB_2025",
+      "qualitative": "~90% hydro; limited new firm capacity"
+    },
+    "France": {
+      "existing_twh": 373.0,
+      "year": 2025,
+      "net_export_twh": 92.3,
+      "series": "nuclear only",
+      "source": "EDF_2025",
+      "qualitative": "Nuclear fleet; EDF long-term contracts for industry"
+    },
+    "Canada": {
+      "existing_twh": 622.2,
+      "year": 2024,
+      "hydro_twh": 343.5,
+      "source": "STATCAN",
+      "qualitative": "Hydro clusters (Quebec ~half); Atlantic logistics"
+    },
+    "Russia": {
+      "existing_twh": 1166,
+      "year": 2025,
+      "series": "Unified Energy System generation",
+      "source": "RUSSIA_SO",
+      "qualitative": "Gas, nuclear, hydro; sanctions and security constraints"
+    },
+    "Sweden": {
+      "existing_twh": null,
+      "source": null,
+      "qualitative": "Hydro + nuclear; net exporter"
+    },
+    "Finland": {
+      "existing_twh": null,
+      "source": null,
+      "qualitative": "Nuclear (Olkiluoto 3) + wind"
+    },
+    "Scotland": {
+      "existing_twh": null,
+      "source": null,
+      "qualitative": "Offshore wind; transmission constraints"
+    },
+    "Ireland": {
+      "existing_twh": null,
+      "source": null,
+      "qualitative": "Offshore wind (prospective); data-centre grid limits"
+    },
+    "Iberia": {
+      "existing_twh": null,
+      "source": null,
+      "qualitative": "Solar + wind; limited interconnection to France"
+    },
+    "North Africa": {
+      "existing_twh": null,
+      "source": null,
+      "qualitative": "Solar, wind, gas; firm power and cables unbuilt"
+    }
+  },
+  "growth": {
+    "historical_source": "IMF_WEO",
+    "ageing_report_eu_potential_avg_2022_2070": {
+      "value": 1.3,
+      "source": "AGEING_2024"
+    },
+    "ageing_report_euro_area_avg": {
+      "value": 1.2,
+      "source": "AGEING_2024"
+    },
+    "ecb_euro_area_potential_early_2030s": {
+      "value": 0.8,
+      "source": "ECB_AGEING_BOX"
+    },
+    "baseline_paths": {
+      "wider_europe": {
+        "imf_years": [
+          2026,
+          2030
+        ],
+        "after": [
+          [
+            2031,
+            2040,
+            1.1
+          ],
+          [
+            2041,
+            2075,
+            1.2
+          ]
+        ],
+        "status": "projection (IMF to 2030) + assumption bracketing the 2024 Ageing Report",
+        "source": "IMF_WEO;AGEING_2024"
+      },
+      "russia": {
+        "imf_years": [
+          2026,
+          2030
+        ],
+        "after": [
+          [
+            2031,
+            2075,
+            1.0
+          ]
+        ],
+        "status": "projection + assumption",
+        "source": "IMF_WEO"
+      },
+      "usa": {
+        "imf_years": [
+          2026,
+          2030
+        ],
+        "after": [
+          [
+            2031,
+            2050,
+            1.8
+          ],
+          [
+            2051,
+            2075,
+            1.6
+          ]
+        ],
+        "status": "projection + assumption",
+        "source": "IMF_WEO"
+      },
+      "china": {
+        "imf_years": [
+          2026,
+          2030
+        ],
+        "after": [
+          [
+            2031,
+            2040,
+            3.0
+          ],
+          [
+            2041,
+            2050,
+            2.3
+          ],
+          [
+            2051,
+            2060,
+            1.8
+          ],
+          [
+            2061,
+            2075,
+            1.5
+          ]
+        ],
+        "status": "projection + assumption (gradual slowdown, not a collapse)",
+        "source": "IMF_WEO"
+      }
+    }
+  },
+  "peace_partnership": {
+    "_comment": "Integrated peace-and-partnership scenario (P). Each channel is tagged. Settlement year is an assumption, not a forecast.",
+    "settlement_year": {
+      "value": 2030,
+      "status": "illustrative",
+      "source": "AUTHOR"
+    },
+    "phase_in_years": {
+      "value": 10,
+      "status": "illustrative",
+      "source": "AUTHOR"
+    },
+    "trade_level_europe_pct": {
+      "value": 0.3,
+      "status": "sourced",
+      "source": "IFO_BST_2016",
+      "note": "Deep EU-EEU FTA, EU real income"
+    },
+    "energy_level_europe_pct": {
+      "value": 1.5,
+      "low": 0.75,
+      "high": 2.4,
+      "status": "sourced severity, assumed reversal",
+      "source": "ECB_TOT_2023",
+      "note": "Central = ECB SVAR estimate of the 2022 shock's GDP cost (-1.5%); high = full terms-of-trade loss (2.4pp); low = half the central case"
+    },
+    "russia_convergence_growth_pct": {
+      "value": 3.78,
+      "window": [
+        2031,
+        2060
+      ],
+      "after": 1.5,
+      "status": "historical analogue",
+      "source": "IMF_WEO",
+      "note": "Poland's average real growth 2004-2024 (IMF NGDP_RPCH), applied to Russia for 30 years"
+    },
+    "eu_exports_to_russia_2021_bn_eur": {
+      "goods": 89.0,
+      "services": 20.5,
+      "status": "observed",
+      "source": "EUROSTAT_RUSSIA_2021",
+      "note": "Services figure is 2020"
+    },
+    "eu_gdp_2021_bn_eur": {
+      "value": 14818.5118,
+      "status": "observed",
+      "source": "EUROSTAT_GDP"
+    },
+    "export_value_added_share": {
+      "value": 0.7,
+      "status": "illustrative",
+      "source": "AUTHOR"
+    },
+    "export_net_passthrough": {
+      "value": 0.5,
+      "status": "illustrative",
+      "source": "AUTHOR",
+      "note": "Half of extra exports to Russia is net new output, half displaces other sales"
+    },
+    "reinvestment_share_of_gdp_pct": {
+      "value": 1.0,
+      "status": "derived",
+      "source": "AUTHOR",
+      "note": "EUR 232bn available / EUR 23.2tn European NATO GDP (peace-dividend model)"
+    },
+    "reinvestment_base": {
+      "value": "european_nato_ex_turkiye",
+      "note": "Turkiye is outside the wider-Europe growth geography"
+    },
+    "construction_lag_years": {
+      "value": 3,
+      "status": "illustrative",
+      "source": "AUTHOR"
+    },
+    "depreciation": {
+      "value": 0.035,
+      "status": "illustrative",
+      "source": "AUTHOR"
+    },
+    "gross_marginal_product_of_capital": {
+      "value": 0.12,
+      "low": 0.08,
+      "high": 0.16,
+      "status": "illustrative",
+      "source": "AUTHOR",
+      "note": "Capital share ~0.35 / capital-output ratio ~3"
+    },
+    "investment_efficiency": {
+      "value": 0.6,
+      "low": 0.4,
+      "high": 0.8,
+      "status": "illustrative",
+      "source": "AUTHOR",
+      "note": "Bottlenecks, cost overruns, imports, misallocation"
+    },
+    "russia_tech_uplift_pp": {
+      "value": 0.3,
+      "status": "illustrative",
+      "source": "AUTHOR",
+      "note": "Peace + transformation variant only"
+    }
+  }
+}

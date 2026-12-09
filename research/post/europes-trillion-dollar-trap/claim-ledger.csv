@@ -1,0 +1,60 @@
+id,claim,value,scope,status,source_key,article_ref,verification,notes
+C01,EU goods trade deficit with China 2025,€359.8bn,EU27,observed,EUROSTAT_CHINA,1,verified (Eurostat release via multiple reports),Net balance; exports €199.6bn imports €559.4bn
+C02,EU energy imports 2025,€336.7bn,EU27,observed,EUROSTAT_ENERGY,2,verified (Eurostat page),Down 51.4% from €693.4bn in 2022
+C03,US software and cloud purchases,€264bn,EU27 firms,consultancy estimate,ASTERES,3,verified (Asterès summary; EP cites),Gross purchases not net loss
+C04,EU goods trade surplus 2025,€128bn,EU27,observed,EUROSTAT_TRADE_TOTAL,5,verified,Context: no aggregate external deficit
+C05,Euro-area current account 2025,€276bn (1.7% GDP),euro area,observed,ECB_BOP,6,verified,
+C06,EU GDP 2025,€18885bn,EU27,observed,EUROSTAT_GDP,7,verified via API,IMF sum agrees within 0.2%
+C07,European NATO GDP 2025,€23.2tn,30 European Allies,model (IMF data),IMF_WEO,8,computed,Ex-Turkiye €21.8tn
+C08,Defence benchmark,2.3% of GDP,European Allies + Canada,observed (NATO estimate),NATO_5PCT,11,verified,Applied uniformly: country rates differ
+C09,Defence at 2.3%,€533bn,30 European Allies,model,NATO_5PCT,11,computed,
+C10,Additional envelope 2.3%→5%,€626bn/yr; €1.72bn/day,30 European Allies at 2025 GDP,model of target,NATO_HAGUE,10,computed,Includes up to 1.5% wider category; not all new spending
+C11,Core increment 2.3%→3.5%,€278bn/yr,30 European Allies,model of target,NATO_HAGUE,10,computed,
+C12,Total envelope at 5%,€1160bn/yr; €3.18bn/day,30 European Allies,model of target,NATO_HAGUE,10,computed,
+C13,ECB strategic spending need,~€1.2tn/yr (from €800bn),EU27 2025-31 avg,institutional estimate,ECB_BLOG_2025,13,verified,
+C14,ECB additional public defence,~€320bn/yr,EU27,institutional estimate,ECB_BLOG_2025,13,verified,Non-NATO EU assumed at 2%
+C15,ECB public need and gap,€510bn; ≥€106bn,EU27,institutional estimate,ECB_BLOG_2025,13,verified,
+C16,Draghi investment need,€750-800bn = 4.4-4.7% of 2023 GDP,EU27,institutional estimate,DRAGHI,14,verified via multiple reports of the report text,Sector breakdown NOT verified; not used
+C17,AEAP savings,€45bn 2025; €130bn 2030; €260bn 2040,EU27,Commission estimate,AEAP,15,verified on Commission news page,EUR-Lex text not read (rate limit)
+C18,ECB terms-of-trade loss,2.4pp (1.7 income + 0.7 expenditure),euro area Q3 2021-Q3 2022,institutional estimate,ECB_TOT_2023,16,verified,
+C19,ECB GDP effect models,-0.6/-0.9/-1.5%,euro area,institutional estimate,ECB_TOT_2023,16,verified,
+C20,IEA industrial electricity prices,EU >2x US; ~50% above China (2025),regions,institutional estimate,IEA_2026,28,verified,
+C21,Author energy premium,€34-45bn/yr (0.18-0.24% GDP),EU industry,author estimate,AUTHOR,54,computed,Volumes not reconciled to Eurostat balances
+C22,ifo Russia exports to EU (deep FTA),~+32%,EU-EEU,academic model,IFO_BST_2016,18,verified (focus paper),Exec summary says ~30%
+C23,ifo EU exports to EEU,~+60% (Germany +59%),EU-EEU,academic model,IFO_BST_2016,18,verified,
+C24,ifo real income Russia,+3.1% deep; +1.6% shallow; €235/person,Russia,academic model,IFO_BST_2016;IFO_2017,17-18,verified,Level not growth; 2011 data
+C25,ifo real income EU/Germany,+0.3% / +0.2% (€91/person),EU/Germany,academic model,IFO_BST_2016,18,verified,Focus-paper text mentions 7-9% for Germany which conflicts with its tables; tables used
+C26,ESM fiscal recovery,25c; up to 53c,euro area,institutional model,ESM_2026,19,verified,Upper bound: closed economy domestic procurement
+C27,ESM defence history,1.6% (1995) to 1.1% (2014),EU,observed,ESM_2026,19,verified,
+C28,Stamegna jobs,arms 3800/2900/6000 per €1bn; alternatives 2-4x,DE/IT/ES,academic (IO),PEPS_2024,20,verified (abstract/summary),Extends Greenpeace report
+C29,Kiel GDP effect,+0.9-1.5% if 2%→3.5% with EU high-tech procurement,Europe,institutional review,KIEL_GUNS,21,verified via Kiel summary,
+C30,EPRS cost of non-Europe,up to €3tn/yr (~18% GDP),EU,institutional estimate,EPRS_2024,22,verified page,Phasing not stated; not added
+C31,EPRS digital,€315bn (2021) to €1.3tn by 2033,EU,institutional estimate,EPRS_2022,23,verified page,Annual vs cumulative not stated
+C32,McKinsey automatable value,$1.1tn / $1.9tn by 2030,10 European countries,consultancy estimate,MGI_2026,24,verified,Not GDP
+C33,McKinsey automatable hours,58% (44% agents 14% robots),10 countries,consultancy estimate,MGI_2026,24,verified,Technical feasibility
+C34,IMF AI TFP,~1% over 5 years; regulation -30%+,31 European countries,institutional estimate,IMF_AI_2025,25,verified,
+C35,AI Index private investment,$285.9bn / $20.9bn / $12.4bn,US/Europe/China 2025,institutional data,AI_INDEX_2026,26,verified,Private only
+C36,AI Index notable models,US 50 China 30,2025,institutional data,AI_INDEX_2026,26,verified (ch.1),One HAI page shows 59/35: unresolved discrepancy; Europe count not verified
+C37,IFR robot installations,China 295000; EU 67800 (2024),regions,industry data,IFR_2025,27,verified,US ~34k derived
+C38,SIPRI US share,64% of European NATO major-arms imports 2020-24,European NATO,observed,SIPRI_2025,39,carried from prior verification,Not re-opened in this pass
+C39,US LNG share,~58% of EU LNG imports 2025,EU,regulator data,ACER,31,carried from prior verification,Eurostat value share 56%
+C40,Ageing Report potential growth,EU 1.3% avg 2022-70; euro area 1.2%,EU,institutional projection,AGEING_2024,43,verified,
+C41,Norway generation,161.8 TWh 2025; net export 22.8 TWh,Norway,observed,SSB_2025,46,verified,
+C42,France nuclear,373 TWh; net export 92.3 TWh (2025),France,observed,EDF_2025,47,verified,
+C43,Canada generation,622.2 TWh; hydro 343.5 TWh (2024),Canada,observed,STATCAN,48,verified,
+C44,Iceland generation,~20.1 TWh (hydro 14.2 + geothermal 5.9),Iceland,observed,ORKUSTOFNUN,45,verified (homepage figures; year not displayed),+30 TWh potential from secondary source only
+C45,Greenland hydro tenders,>9.5 TWh/yr two sites,Greenland,secondary report,GREENLAND_HYDRO,50,secondary only,
+C46,Russia generation,1166 TWh UES 2025,Russia,secondary report of official,RUSSIA_SO,49,secondary,
+C47,Ordinary growth 2025-75,$26.9tn to $48.9tn; 1.20%/yr,wider Europe,author model,AUTHOR,54,tested,
+C48,Doubling rates,1.396% vs 2.61% (2.55% at 1.14%),wider Europe,arithmetic,AUTHOR,54,tested,
+C49,AI transformation uplift,+$19.4tn in 2075,wider Europe,author hypothesis,AUTHOR,54,model output,Uplift assumed not demonstrated
+C50,Europe-Russia dividends,G +$0.2tn; H +$1.8tn; J +$22.4tn (2075),combined,author model,AUTHOR;IFO_BST_2016,54,tested like-for-like,Russia baseline excluded from dividend
+C51,Peace dividend,€232bn/yr available under 3% settlement at 50% availability,European NATO,author illustration,AUTHOR,54,model output,Conditional on settlement
+C52,Nord Stream,Trial of Ukrainian ex-officer opened Oct 2026; no state responsibility established,Germany,reporting,AL_JAZEERA,36-37,carried from prior verification,
+C53,EU exports to Russia 2021,€89bn goods + €20.5bn services (2020) ≈ 0.74% of EU GDP,EU27,observed,EUROSTAT_RUSSIA_2021,55-56,verified,Services year 2020
+C54,Poland real growth 2004-24,3.78%/yr (Russia 2.71% EU 1.53%),countries,observed,IMF_WEO,8,computed from IMF series,Used as convergence analogue
+C55,PPP income per head 2025,Russia ~$50200; Poland ~$55900,countries,IMF estimate,IMF_WEO,8,IMF PPPPC,Russia has less catch-up room than Poland in 2004
+C56,Peace and partnership: Europe vs confrontation 2075,+$7.5tn (+17.6%); cumulative $192tn,wider Europe,author model,AUTHOR,54,tested,~80% is avoided shocks (scenario C assumption)
+C57,Peace and partnership: Europe vs ordinary growth 2075,+$1.6tn (+3.3%); range $1.3-2.1tn,wider Europe,author model,AUTHOR,54,tested,
+C58,Peace and partnership: Russia 2075,$10.3tn vs $4.2tn baseline,Russia,author model,AUTHOR;IMF_WEO,54,tested,Convergence assumption
+C59,Peace + AI transformation,Europe $70.6tn (1.94%/yr) vs doubling threshold $97.7tn (2.61%),wider Europe,author model,AUTHOR,54,tested,Doubling not reached

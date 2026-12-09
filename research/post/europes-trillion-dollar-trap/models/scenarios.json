@@ -1,0 +1,57 @@
+{
+  "_comment": "Scenario definitions. growth_delta: percentage points added to the baseline growth rate in [start,end]. level: a permanent level effect (% of GDP) ramped linearly from start to end and held. shock: a one-off permanent level loss in a year. override: growth rate replaced in [start,end]. Each component carries a status and a basis.",
+  "scenarios": {
+    "A": {"name": "Ordinary European growth", "region": "wider_europe", "components": [], "basis": "IMF WEO to 2030, then 1.1% (2031-40) and 1.2% (2041-75), bracketing the 2024 Ageing Report average of 1.3% (EU) and 1.2% (euro area).", "investment": "None beyond trend", "confidence": "Moderate to 2030, low beyond 2040"},
+    "B": {"name": "Stagnation and repeated recession", "region": "wider_europe", "components": [
+      {"type": "override", "start": 2026, "end": 2030, "rate": 0.0, "status": "illustrative", "basis": "Five years of zero growth"},
+      {"type": "growth_delta", "start": 2031, "end": 2075, "pp": -0.3, "status": "illustrative", "basis": "Lower trend after a lost half-decade (hysteresis)"},
+      {"type": "override", "start": 2033, "end": 2033, "rate": -2.0, "status": "illustrative", "basis": "Recession; EU 2009 was -4.2%, 2012 -0.7% (IMF)"},
+      {"type": "override", "start": 2041, "end": 2041, "rate": -1.5, "status": "illustrative", "basis": "Recession"},
+      {"type": "override", "start": 2052, "end": 2052, "rate": -1.5, "status": "illustrative", "basis": "Recession"}],
+      "basis": "Severity calibrated to EU history 2000-2025 (four contractions, worst -5.5% in 2020). Recovery years are not boosted: no catch-up assumed.", "investment": "Reduced", "confidence": "Conditional illustration, not a forecast"},
+    "C": {"name": "Adverse energy and geopolitical environment", "region": "wider_europe", "components": [
+      {"type": "shock", "year": 2027, "pct": -1.5, "status": "sourced severity", "basis": "ECB SVAR estimate: the 2021-22 energy shock lowered euro-area GDP by about 1.5%"},
+      {"type": "shock", "year": 2036, "pct": -1.5, "status": "illustrative", "basis": "A second shock of the same size"},
+      {"type": "growth_delta", "start": 2026, "end": 2075, "pp": -0.2, "status": "illustrative", "basis": "Higher financing costs, lower industrial investment"}],
+      "basis": "Two energy shocks of the 2022 magnitude plus a permanently weaker trend.", "investment": "Reduced", "confidence": "Conditional illustration"},
+    "D": {"name": "European energy reform", "region": "wider_europe", "components": [
+      {"type": "level", "start": 2026, "end": 2040, "pct": 1.0, "status": "partly sourced", "basis": "Commission AEAP: savings of EUR 260bn a year by 2040, about 1.4% of 2025 EU GDP; 70% assumed to be a real resource gain rather than a transfer within Europe"}],
+      "basis": "A one-time level gain, no permanent growth effect.", "investment": "Grids, renewables, storage: part of the Draghi EUR 750-800bn", "confidence": "Moderate on direction, low on size"},
+    "E": {"name": "European industrial and technology reform", "region": "wider_europe", "components": [
+      {"type": "growth_delta", "start": 2026, "end": 2035, "pp": 0.2, "status": "sourced", "basis": "Draghi report via ECB: 2% higher TFP over ten years"},
+      {"type": "growth_delta", "start": 2036, "end": 2075, "pp": 0.2, "status": "illustrative", "basis": "Sustained scale-up from market integration; EPRS Cost of Non-Europe gives up to 18% of GDP as an upper bound"}],
+      "basis": "Draghi TFP effect, then an assumed persistent 0.2pp.", "investment": "Draghi EUR 750-800bn a year (EU)", "confidence": "First decade sourced; persistence assumed"},
+    "F": {"name": "European-Nordic and Arctic industrial development", "region": "wider_europe", "components": [
+      {"type": "level", "start": 2026, "end": 2040, "pct": 1.0, "status": "partly sourced", "basis": "As D"},
+      {"type": "level", "start": 2030, "end": 2045, "pct": 0.5, "status": "illustrative", "basis": "New energy-intensive capacity sited at firm low-cost power in Norway, Iceland, Greenland, Sweden, Finland, France"}],
+      "basis": "D plus siting of new capacity near cheap firm power.", "investment": "Generation, transmission, industrial plant (not separately estimated)", "confidence": "Low"},
+    "G": {"name": "Peaceful European-Russian commercial normalisation", "region": "europe_russia", "conditional_from": 2030, "components_europe": [
+      {"type": "level", "start": 2030, "end": 2040, "pct": 0.2, "status": "sourced (proxy)", "basis": "ifo/Bertelsmann shallow FTA: Germany +0.2%; EU shallow total not reported, Germany used as proxy"}],
+      "components_russia": [
+      {"type": "level", "start": 2030, "end": 2040, "pct": 1.6, "status": "sourced", "basis": "ifo/Bertelsmann shallow FTA: Russia +1.6% real income"}],
+      "basis": "Long-run real-income effects of a shallow trade agreement, phased over ten years after an assumed settlement.", "investment": "Low", "confidence": "Sourced magnitudes; timing and feasibility hypothetical; study predates 2022"},
+    "H": {"name": "Deep European-Russian energy and industrial partnership", "region": "europe_russia", "conditional_from": 2030, "components_europe": [
+      {"type": "level", "start": 2030, "end": 2040, "pct": 0.3, "status": "sourced", "basis": "ifo/Bertelsmann deep FTA: EU +0.3%"},
+      {"type": "level", "start": 2030, "end": 2040, "pct": 0.5, "status": "illustrative", "basis": "Lower delivered gas and power costs from long-term pipeline and joint generation contracts"},
+      {"type": "growth_delta", "start": 2031, "end": 2050, "pp": 0.1, "status": "illustrative", "basis": "Joint industrial investment near cheap energy"}],
+      "components_russia": [
+      {"type": "level", "start": 2030, "end": 2040, "pct": 3.1, "status": "sourced", "basis": "ifo/Bertelsmann deep FTA: Russia +3.1%"},
+      {"type": "growth_delta", "start": 2031, "end": 2050, "pp": 0.3, "status": "illustrative", "basis": "Capital and technology inflow"}],
+      "basis": "Deep trade agreement plus an energy and industrial partnership.", "investment": "Pipelines, generation, plant (not estimated)", "confidence": "Low; politically conditional"},
+    "I": {"name": "Comprehensive European AI and robotics transformation", "region": "wider_europe", "components": [
+      {"type": "level", "start": 2026, "end": 2040, "pct": 1.0, "status": "partly sourced", "basis": "As D"},
+      {"type": "growth_delta", "start": 2026, "end": 2035, "pp": 0.2, "status": "sourced", "basis": "As E"},
+      {"type": "growth_delta", "start": 2036, "end": 2075, "pp": 0.2, "status": "illustrative", "basis": "As E"},
+      {"type": "growth_delta", "start": 2026, "end": 2030, "pp": 0.2, "status": "sourced", "basis": "IMF: about 1% TFP over five years from AI"},
+      {"type": "growth_delta", "start": 2031, "end": 2050, "pp": 0.6, "status": "illustrative", "basis": "Fast adoption of agents and robots (McKinsey midpoint scale) with partial conversion into GDP"},
+      {"type": "growth_delta", "start": 2051, "end": 2075, "pp": 0.4, "status": "illustrative", "basis": "Diffusion continues at a lower rate"}],
+      "basis": "D + E + AI and robotics adoption.", "investment": "Draghi programme plus compute, robotics and skills (not separately estimated)", "confidence": "Low; the AI uplift is a hypothesis"},
+    "J": {"name": "Combined Europe-Russia economic and technological transformation", "region": "europe_russia", "conditional_from": 2030, "components_europe": "I+H", "components_russia": "H+tech",
+      "russia_tech": [{"type": "growth_delta", "start": 2031, "end": 2075, "pp": 0.3, "status": "illustrative", "basis": "Shared technology adoption"}],
+      "basis": "Europe follows I plus the European side of H; Russia follows H plus a technology uplift.", "investment": "Largest; not estimated", "confidence": "Lowest: the most ambitious hypothesis"},
+    "K": {"name": "United States baseline", "region": "usa", "components": [], "basis": "IMF WEO to 2030, then 1.8% (2031-50), 1.6% (2051-75)", "investment": "n/a", "confidence": "Moderate to 2030"},
+    "L": {"name": "China baseline", "region": "china", "components": [], "basis": "IMF WEO to 2030, then 3.0%, 2.3%, 1.8%, 1.5% by decade", "investment": "n/a", "confidence": "Moderate to 2030"},
+    "M": {"name": "High global AI productivity (all benefit)", "region": "multi", "uplift_pp": 0.5, "window": [2026, 2050], "basis": "Europe, US and China each gain +0.5pp a year in 2026-50", "investment": "n/a", "confidence": "Illustrative"},
+    "N": {"name": "Strong Chinese and American growth", "region": "multi", "usa_after_2030": 2.3, "china_after_2030": [[2031, 2040, 3.8], [2041, 2050, 3.0], [2051, 2075, 2.5]], "basis": "Competitor sensitivity: no slowdown assumed for the US, a slower slowdown for China", "investment": "n/a", "confidence": "Illustrative"}
+  }
+}
