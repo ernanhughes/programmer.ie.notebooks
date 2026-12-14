@@ -124,8 +124,9 @@ speculative interpretation.
 
 | Article | Description | Notebook | Google Colab |
 | ------- | ----------- | -------- | ------------ |
-
-_No verified canonical post notebooks are published yet._
+| [Beyond AGI: What Makes Intelligence General?](https://programmer.ie/post/beyond-agi-post-singularity/) | Computational companion: RAND race baseline, continuous payoffs, diffusion and compounding experiments | [notebooks/post/beyond-agi-post-singularity.ipynb](https://github.com/ernanhughes/programmer.ie.notebooks/blob/main/notebooks/post/beyond-agi-post-singularity.ipynb) | [Open in Colab](https://colab.research.google.com/github/ernanhughes/programmer.ie.notebooks/blob/main/notebooks/post/beyond-agi-post-singularity.ipynb) |
+| [Boids: Flocking Without a Grid](https://programmer.ie/post/boids/) | Reynolds' boids built from first principles; rule ablation, noise transition, metric vs topological neighbourhoods (E01–E07) | [notebooks/post/boids.ipynb](https://github.com/ernanhughes/programmer.ie.notebooks/blob/main/notebooks/post/boids.ipynb) | [Open in Colab](https://colab.research.google.com/github/ernanhughes/programmer.ie.notebooks/blob/main/notebooks/post/boids.ipynb) |
+| [Neural Cellular Automata: Can a Network Learn the Rules by Watching?](https://programmer.ie/post/nca/) | Learning a CA's rule from observation: exact grading on all 512 neighbourhoods, observation regimes, minimal networks (E01–E04) | [notebooks/post/nca.ipynb](https://github.com/ernanhughes/programmer.ie.notebooks/blob/main/notebooks/post/nca.ipynb) | [Open in Colab](https://colab.research.google.com/github/ernanhughes/programmer.ie.notebooks/blob/main/notebooks/post/nca.ipynb) |
 
 Legacy standalone notebooks (`notebooks/activation.ipynb`,
 `notebooks/asal.ipynb`, `notebooks/faiss.ipynb`, `notebooks/movie_maker.ipynb`,

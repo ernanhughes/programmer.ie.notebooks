@@ -2,5 +2,30 @@
   "repo": "ernanhughes/programmer.ie.notebooks",
   "branch": "main",
   "root": "notebooks",
-  "notebooks": []
+  "notebooks": [
+    {
+      "article_id": "beyond-agi-post-singularity",
+      "notebook": "notebooks/post/beyond-agi-post-singularity.ipynb",
+      "article": "content/post/beyond-agi-post-singularity.md",
+      "permalink": "/post/beyond-agi-post-singularity/",
+      "title": "Beyond AGI: What Makes Intelligence General?",
+      "status": "ready"
+    },
+    {
+      "article_id": "boids",
+      "notebook": "notebooks/post/boids.ipynb",
+      "article": "content/post/boids.md",
+      "permalink": "/post/boids/",
+      "title": "Boids: Flocking Without a Grid",
+      "status": "ready"
+    },
+    {
+      "article_id": "nca",
+      "notebook": "notebooks/post/nca.ipynb",
+      "article": "content/post/nca.md",
+      "permalink": "/post/nca/",
+      "title": "Neural Cellular Automata: Can a Network Learn the Rules by Watching?",
+      "status": "ready"
+    }
+  ]
 }

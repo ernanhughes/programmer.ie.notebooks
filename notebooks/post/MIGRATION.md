@@ -30,7 +30,7 @@ root `README.md` table.
 
 | Legacy paths | Article | Proposed canonical | Status |
 | ------------ | ------- | ------------------ | ------ |
-| `notebooks/post-singularity/01-*.ipynb` … `13-*.ipynb` (13 files) | `content/post/beyond-agi-post-singularity.md` (draft) | `notebooks/post/beyond-agi-post-singularity.ipynb` | CONSOLIDATION_REQUIRED — do not list in public manifest or index until consolidated, executed and pushed; keep research package intact |
+| `notebooks/post-singularity/01-*.ipynb` … `13-*.ipynb` (13 files) | `content/post/beyond-agi-post-singularity.md` (draft) | `notebooks/post/beyond-agi-post-singularity.ipynb` | CONSOLIDATED — canonical notebook pushed (d954d06); fresh-kernel execution 54/54 cells, 0 errors (2026-12-14); listed in manifest as ready. Legacy `post-singularity/` research package kept intact |
 
 ## Compatibility
 
