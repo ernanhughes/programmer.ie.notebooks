@@ -125,10 +125,11 @@ speculative interpretation.
 | Article | Description | Notebook | Google Colab |
 | ------- | ----------- | -------- | ------------ |
 | [Beyond AGI: What Makes Intelligence General?](https://programmer.ie/post/beyond-agi-post-singularity/) | Computational companion: RAND race baseline, continuous payoffs, diffusion and compounding experiments | [notebooks/post/beyond-agi-post-singularity.ipynb](https://github.com/ernanhughes/programmer.ie.notebooks/blob/main/notebooks/post/beyond-agi-post-singularity.ipynb) | [Open in Colab](https://colab.research.google.com/github/ernanhughes/programmer.ie.notebooks/blob/main/notebooks/post/beyond-agi-post-singularity.ipynb) |
+| [Activation Functions: What They Do, and What the Folklore Gets Wrong](https://programmer.ie/post/activation/) | Sigmoid to GELU/SiLU: gradient flow vs initialisation, training on spirals, dead units, the softmax + CrossEntropyLoss bug (E01–E04) | [notebooks/post/activation.ipynb](https://github.com/ernanhughes/programmer.ie.notebooks/blob/main/notebooks/post/activation.ipynb) | [Open in Colab](https://colab.research.google.com/github/ernanhughes/programmer.ie.notebooks/blob/main/notebooks/post/activation.ipynb) |
 | [Boids: Flocking Without a Grid](https://programmer.ie/post/boids/) | Reynolds' boids built from first principles; rule ablation, noise transition, metric vs topological neighbourhoods (E01–E07) | [notebooks/post/boids.ipynb](https://github.com/ernanhughes/programmer.ie.notebooks/blob/main/notebooks/post/boids.ipynb) | [Open in Colab](https://colab.research.google.com/github/ernanhughes/programmer.ie.notebooks/blob/main/notebooks/post/boids.ipynb) |
 | [Neural Cellular Automata: Can a Network Learn the Rules by Watching?](https://programmer.ie/post/nca/) | Learning a CA's rule from observation: exact grading on all 512 neighbourhoods, observation regimes, minimal networks (E01–E04) | [notebooks/post/nca.ipynb](https://github.com/ernanhughes/programmer.ie.notebooks/blob/main/notebooks/post/nca.ipynb) | [Open in Colab](https://colab.research.google.com/github/ernanhughes/programmer.ie.notebooks/blob/main/notebooks/post/nca.ipynb) |
 
-Legacy standalone notebooks (`notebooks/activation.ipynb`,
+Legacy standalone notebooks (`notebooks/activation.ipynb`, now superseded by `notebooks/post/activation.ipynb`,
 `notebooks/asal.ipynb`, `notebooks/faiss.ipynb`, `notebooks/movie_maker.ipynb`,
 `notebooks/poisson.ipynb`, `notebooks/pytorch_nn.ipynb`,
 `notebooks/raft.ipynb`, `notebooks/smolagents.ipynb`) and the thirteen

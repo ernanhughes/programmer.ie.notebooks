@@ -26,6 +26,14 @@
       "permalink": "/post/nca/",
       "title": "Neural Cellular Automata: Can a Network Learn the Rules by Watching?",
       "status": "ready"
+    },
+    {
+      "article_id": "activation",
+      "notebook": "notebooks/post/activation.ipynb",
+      "article": "content/post/activation.md",
+      "permalink": "/post/activation/",
+      "title": "Activation Functions: What They Do, and What the Folklore Gets Wrong",
+      "status": "ready"
     }
   ]
 }
