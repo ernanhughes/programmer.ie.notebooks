@@ -34,6 +34,24 @@
       "permalink": "/post/activation/",
       "title": "Activation Functions: What They Do, and What the Folklore Gets Wrong",
       "status": "ready"
+    },
+    {
+      "article_id": "shadow-scaling",
+      "notebook": "notebooks/post/shadow-scaling.ipynb",
+      "article": "content/post/shadow-scaling.md",
+      "permalink": "/post/shadow-scaling/",
+      "title": "Shadow Scaling: An Architecture for Self-Improving AI Software Development",
+      "status": "pending-push",
+      "note": "Executed locally from a fresh kernel. Flip to ready and refresh data/post_notebooks.json after the notebook is pushed."
+    },
+    {
+      "article_id": "ca_eck",
+      "notebook": "notebooks/post/ca_eck.ipynb",
+      "article": "content/post/ca_eck.md",
+      "permalink": "/post/ca_eck/",
+      "title": "Learning to Discover: Cellular Automata and the Executable Cognitive Kernel",
+      "status": "pending-push",
+      "note": "Executed locally from a fresh kernel. Flip to ready and refresh data/post_notebooks.json after the notebook is pushed."
     }
   ]
 }
